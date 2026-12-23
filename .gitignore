@@ -1,0 +1,5 @@
+# Planung bleibt privat und kommt nie ins öffentliche Repo
+/privat/
+node_modules/
+dist/
+.svelte-kit/

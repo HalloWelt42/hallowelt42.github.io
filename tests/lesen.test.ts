@@ -1,0 +1,59 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { DatenFehler, KONTO, sammlungLesen } from "../src/lib/projekte/lesen";
+
+const DATEN = readFileSync(new URL("./daten/projekte.toml", import.meta.url), "utf8");
+
+function befunde(alt: string | RegExp, neu: string): readonly string[] {
+  const geaendert = DATEN.replace(alt, neu);
+  expect(geaendert).not.toBe(DATEN);
+  try {
+    sammlungLesen(geaendert);
+  } catch (fehler) {
+    if (fehler instanceof DatenFehler) return fehler.befunde;
+    throw fehler;
+  }
+  return [];
+}
+
+test("große Projekte stehen nach Platz, nicht nach ihrer Stelle in der Datei", () => {
+  expect(sammlungLesen(DATEN).grosse.map((p) => p.name)).toEqual(["Erstes Beispiel", "Zweites Beispiel"]);
+});
+
+test("ohne Abschnitt für die Seite bleibt ein Projekt unsichtbar", () => {
+  const { grosse, kleine } = sammlungLesen(DATEN);
+  expect([...grosse, ...kleine].map((p) => p.name)).not.toContain("Nur im Profil");
+  expect(kleine.map((p) => p.name)).toEqual(["Kleines Beispiel"]);
+});
+
+test("die Haupttaste führt zum Link und ohne Link zum Repo", () => {
+  expect(sammlungLesen(DATEN).grosse.map((p) => p.ziel)).toEqual(["https://example.org/spiel/", `${KONTO}/zweites-beispiel`]);
+});
+
+test("eine fehlende Übersetzung nennt Projekt und Feld", () => {
+  const [befund, ...weitere] = befunde('satz = { de = "Ein großes Projekt", en = "A big project" }', 'satz = { de = "Ein großes Projekt" }');
+  expect(befund).toContain("Erstes Beispiel, seite.satz.en");
+  expect(weitere).toEqual([]);
+});
+
+test("unbekannte Felder im Abschnitt der Seite fallen auf", () => {
+  expect(befunde("platz = 1\n", "platz = 1\nplatzt = 3\n").join()).toContain("platzt");
+});
+
+test.each([
+  ["platz = 2", "platz = 1", "Platz 1 ist mehrfach vergeben"],
+  ['kennung = "kleines-beispiel"', 'kennung = "erstes-beispiel"', 'Kennung "erstes-beispiel" ist mehrfach vergeben'],
+  ['gruppe = "spiele"', 'gruppe = "sport"', 'Erstes Beispiel: Gruppe "sport" gibt es nicht'],
+])("Widerspruch zwischen Einträgen: %s wird %s", (alt, neu, erwartet) => {
+  expect(befunde(alt, neu)).toEqual([erwartet]);
+});
+
+test("Videos sind freiwillig, eine Adresse statt der Kennung fällt auf", () => {
+  expect(sammlungLesen(DATEN).grosse.map((p) => p.videos.length)).toEqual([1, 0]);
+  expect(befunde('"abcdefghijk"', '"https://youtu.be/abcdefghijk"').join()).toContain("keine Videokennung");
+});
+
+test("die Datei des Profils ohne Angaben für die Seite ergibt eine leere Sammlung", () => {
+  const profil = '[[gruppe]]\n[[gruppe.projekt]]\nname = "A"\nicon = "a.svg"\nrepo = "a"\n';
+  expect(sammlungLesen(profil)).toEqual({ gruppen: [], grosse: [], kleine: [] });
+});

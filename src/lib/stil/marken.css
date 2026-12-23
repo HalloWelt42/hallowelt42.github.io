@@ -1,0 +1,45 @@
+/* Werte der Gestaltung, die einzige Stelle für Farben, Flächen und Schatten.
+   Flächen: getöntes Glas über einer Szene. Tasten: dunkle Metallkappen, Bernstein für die eine Haupttaste. */
+:root {
+  --schrift: "Chakra Petch", system-ui, sans-serif;
+  --schrift-zahl: "Orbitron", var(--schrift);
+
+  --grund: #0b0d10;
+  --text: #f3f1ec;
+  --text-leise: #bdbcb7;
+  --akzent: #ffb347;
+  --licht: #ff9d1c;
+
+  --rundung: 6px;
+  --rundung-klein: 5px;
+
+  --glas-ton: linear-gradient(rgba(30, 42, 48, 0.62), rgba(8, 14, 17, 0.8));
+  --glas-ton-dicht: linear-gradient(rgba(30, 42, 48, 0.88), rgba(8, 14, 17, 0.94));
+  --glas-glanz: linear-gradient(115deg, rgba(255, 255, 255, 0.13), transparent 26%, transparent 62%, rgba(255, 255, 255, 0.05) 78%, transparent 90%);
+  --glas-unschaerfe: blur(18px) saturate(0.85);
+  --glas-kante: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 1px 0 0 rgba(255, 255, 255, 0.14), inset -1px 0 0 rgba(255, 255, 255, 0.09);
+  --glas-schatten: 0 14px 44px rgba(0, 0, 0, 0.45);
+
+  --kappe: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.13));
+  --kappe-farbe: #2a2e33;
+  --kappe-hell: #3a4047;
+  --kappe-gewaehlt: #363b41;
+  --kappe-schrift: #e9e7e1;
+  --kappe-schatten: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.65), 0 3px 5px -1px rgba(0, 0, 0, 0.55);
+  --kappe-gedrueckt: inset 0 2px 4px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.65);
+
+  --haupt: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 48%, rgba(90, 45, 0, 0.2));
+  --haupt-farbe: #ffb347;
+  --haupt-hell: #ffc56e;
+  --haupt-schrift: #221503;
+  --haupt-schatten: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(90, 45, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 3px 6px -1px rgba(0, 0, 0, 0.55);
+
+  --schirm-rahmen: 0 0 0 1px #000, 0 0 0 6px #191b1e, 0 0 0 7px rgba(255, 255, 255, 0.1), 0 18px 34px -10px rgba(0, 0, 0, 0.85);
+  --schirm-rahmen-schmal: 0 0 0 1px #000, 0 1px 0 1px rgba(255, 255, 255, 0.08);
+  --schirm-glanz: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 32%, transparent 32.4%);
+
+  /* Umlaufender Glanz der Tasten: ein weißes Licht mit Schweif */
+  --umlauf: conic-gradient(transparent 0 62%, rgba(255, 255, 255, 0.25) 78%, #fff 92%, transparent 96%);
+  --umlauf-zeit: 2.4s;
+  --umlauf-zeit-dauer: 4.2s;
+}

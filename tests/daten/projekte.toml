@@ -1,0 +1,63 @@
+# Erfundene Projekte für Tests und Musterseite, Aufbau wie im Profil
+[profil]
+technik = ["Python"]
+
+[[seitengruppe]]
+kennung = "spiele"
+titel = { de = "Spiele und Spaß", en = "Games and fun" }
+
+[[seitengruppe]]
+kennung = "alltag"
+titel = { de = "Alltag", en = "Everyday" }
+
+[[gruppe]]
+titel = "Gruppe im Profil"
+text = "Gilt nur dort."
+
+[[gruppe.projekt]]
+name = "Zweites Beispiel"
+info = "Kurztext des Profils"
+icon = "zwei.svg"
+repo = "zweites-beispiel"
+
+[gruppe.projekt.seite]
+art = "gross"
+kennung = "zweites-beispiel"
+gruppe = "alltag"
+platz = 2
+handlung = "einrichten"
+satz = { de = "Ein zweites großes Projekt", en = "A second big project" }
+beschreibung = { de = "Beschreibung", en = "Description" }
+staerken = [{ symbol = "images", titel = { de = "Bilder", en = "Images" }, text = { de = "viele davon", en = "lots of them" } }]
+
+[[gruppe.projekt]]
+name = "Erstes Beispiel"
+info = "Kurztext des Profils"
+icon = "eins.svg"
+repo = "erstes-beispiel"
+link = "https://example.org/spiel/"
+top = 1
+
+[gruppe.projekt.seite]
+art = "gross"
+kennung = "erstes-beispiel"
+gruppe = "spiele"
+platz = 1
+handlung = "spielen"
+satz = { de = "Ein großes Projekt", en = "A big project" }
+beschreibung = { de = "Beschreibung", en = "Description" }
+staerken = [{ symbol = "images", titel = { de = "Bilder", en = "Images" }, text = { de = "viele davon", en = "lots of them" } }]
+videos = [{ youtube = "abcdefghijk", titel = { de = "Vorführung", en = "Demo" } }]
+
+[[gruppe.projekt]]
+name = "Kleines Beispiel"
+info = "Kurztext des Profils"
+icon = "klein.svg"
+repo = "kleines-beispiel"
+seite = { art = "klein", kennung = "kleines-beispiel", gruppe = "alltag", satz = { de = "Nur ein Satz", en = "Just one sentence" } }
+
+[[gruppe.projekt]]
+name = "Nur im Profil"
+info = "Hat keinen Abschnitt für die Seite"
+icon = "profil.svg"
+repo = "nur-im-profil"
