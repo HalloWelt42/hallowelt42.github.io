@@ -53,19 +53,19 @@ export function bilderLesen(liste: unknown, beschreibungen: unknown, dateien: Da
     const mitAdresse = ({ datei, breite, hoehe }: Groessen[0]) => ({ quelle: dateien.get(datei)?.adresse ?? "", breite, hoehe });
     return [mitAdresse(erste), ...rest.map(mitAdresse)];
   };
-  const alsSzene = (s: { motiv: Groessen; hoch: Groessen }): Szenenbild => ({ motiv: alsBild(s.motiv), hoch: alsBild(s.hoch) });
+  const alsSzene = (s: { motiv: Groessen; hoch: Groessen }, stelle = 0.5): Szenenbild => ({ motiv: alsBild(s.motiv), hoch: alsBild(s.hoch), mitte: stelle });
   const alsProjekt = (kennung: string, eintrag: Eintrag): Projektbilder[] => {
     const [erstes, ...rest] = (texte.projekte[kennung]?.fotos ?? []).flatMap((alt, i): Foto[] => {
       const de = gesucht(eintrag, i + 1, "de");
       const en = gesucht(eintrag, i + 1, "en") ?? de;
       return de && en ? [{ alt, bild: { de: alsBild(de), en: alsBild(en) } }] : [];
     });
-    return erstes ? [{ ...alsSzene(eintrag), fotos: [erstes, ...rest] }] : [];
+    return erstes ? [{ ...alsSzene(eintrag, texte.projekte[kennung]?.mitte), fotos: [erstes, ...rest] }] : [];
   };
 
   return {
     projekte: new Map(Object.entries(frei.projekte).flatMap(([k, e]) => alsProjekt(k, e).map((p) => [k, p] as const))),
-    szenen: new Map(Object.entries(frei.szenen).map(([k, s]) => [k, alsSzene(s)])),
+    szenen: new Map(Object.entries(frei.szenen).map(([k, s]) => [k, alsSzene(s, texte.szenen[k]?.mitte)])),
     buecher: new Map(Object.entries(frei.buecher).map(([k, g]) => [k, alsBild(g)])),
   };
 }

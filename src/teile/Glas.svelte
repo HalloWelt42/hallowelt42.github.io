@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { leistung } from "../lib/effekte/leistung.svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
   /** Rauchglas über einer Szene. "dicht" verzichtet auf die Unschärfe, für Flächen über bewegten Teilen. */
@@ -11,7 +12,7 @@
   let { als = "div", dicht = false, children, ...rest }: Props = $props();
 </script>
 
-<svelte:element this={als} {...rest} class={["glas", dicht && "dicht", rest.class]}>{@render children()}</svelte:element>
+<svelte:element this={als} {...rest} class={["glas", (dicht || leistung.sparsam) && "dicht", rest.class]}>{@render children()}</svelte:element>
 
 <style>
   .glas {

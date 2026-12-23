@@ -1,6 +1,7 @@
 <script lang="ts">
   import { HANDLUNGSSYMBOL } from "../../../../lib/bereiche";
   import { BREITEN } from "../../../../lib/bilder/modell";
+  import { EFFEKTE } from "../../../../lib/effekte/projekte";
   import { TEXTE } from "../../../../lib/sprache/texte";
   import Glas from "../../../../teile/Glas.svelte";
   import Schirm from "../../../../teile/Schirm.svelte";
@@ -16,6 +17,7 @@
   let { data } = $props();
   const t = $derived(TEXTE[data.sprache]);
   const projekt = $derived(data.projekt);
+  const wurf = $derived(EFFEKTE[projekt.kennung]?.wurf);
 
   let wahl = $derived.by(() => {
     void projekt.kennung; // ein anderes Projekt beginnt wieder beim ersten Bild
@@ -35,8 +37,8 @@
       <p class="beschreibung">{projekt.beschreibung}</p>
     </div>
     <div class="tasten">
-      <Taste haupt symbol={HANDLUNGSSYMBOL[projekt.handlung]} text={t.handlung[projekt.handlung]} ziel={projekt.ziel} />
-      {#if projekt.quelltext}<Taste symbol="github" text={t.quelltext} ziel={projekt.quelltext} />{/if}
+      <Taste haupt symbol={HANDLUNGSSYMBOL[projekt.handlung]} text={t.handlung[projekt.handlung]} ziel={projekt.ziel} {wurf} />
+      {#if projekt.quelltext}<Taste symbol="github" text={t.quelltext} ziel={projekt.quelltext} {wurf} />{/if}
       <TeilenTaste text={t.teilen} textKopiert={t.kopiert} />
     </div>
   </Glas>

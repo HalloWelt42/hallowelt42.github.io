@@ -3,6 +3,8 @@
   import { replaceState } from "$app/navigation";
   import { page } from "$app/state";
   import { HANDLUNGSSYMBOL } from "../../lib/bereiche";
+  import type { Rechteck } from "../../lib/effekte/modell";
+  import { EFFEKTE } from "../../lib/effekte/projekte";
   import { TEXTE } from "../../lib/sprache/texte";
   import { wischen } from "../../lib/wischen";
   import Glas from "../../teile/Glas.svelte";
@@ -17,6 +19,7 @@
   const t = $derived(TEXTE[data.sprache]);
   let stelle = $state(0);
   const projekt = $derived(data.projekte[stelle]);
+  const effekt = $derived(EFFEKTE[projekt?.kennung ?? ""]);
 
   const WAHL = "projekt";
   onMount(() => {
@@ -31,6 +34,20 @@
     replaceState(adresse, page.state);
   }
 
+  let buehne = $state.raw<HTMLElement>();
+  let leistenplatz = $state.raw<HTMLElement>();
+  const ABSTAND = 24;
+  /** Größte Fläche ohne Glas: neben der Tafel bis zur Leiste oder, auf schmalen Bildschirmen, über der Tafel */
+  function frei(): Rechteck {
+    const tafel = buehne?.firstElementChild?.getBoundingClientRect() ?? new DOMRect();
+    const leiste = leistenplatz?.getBoundingClientRect() ?? new DOMRect();
+    const unten = leiste.height ? leiste.top : innerHeight;
+    const daneben = { x: tafel.right + ABSTAND, y: 0, breite: Math.max(0, innerWidth - tafel.right - ABSTAND), hoehe: unten - ABSTAND };
+    const darueber = { x: 0, y: 0, breite: innerWidth, hoehe: Math.max(0, tafel.top - ABSTAND) };
+    return daneben.breite * daneben.hoehe > darueber.breite * darueber.hoehe ? daneben : darueber;
+  }
+  const bewegung = $derived(effekt && { spiel: effekt.spiel, frei });
+
   function taste(e: KeyboardEvent) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowRight") waehlen(stelle + 1);
@@ -44,21 +61,21 @@
 
 {#if projekt}
   <Seitenkopf titel={t.startTitel} beschreibung={t.startBeschreibung} szene={data.projekte[0]?.szene ?? projekt.szene} />
-  <Szene bild={projekt.szene} schleier="schau" />
+  <Szene bild={projekt.szene} schleier="schau" {bewegung} />
   <div class="start">
-    <div class="buehne" {@attach wischen((richtung) => waehlen(stelle + richtung))}>
+    <div class="buehne" bind:this={buehne} {@attach wischen((richtung) => waehlen(stelle + richtung))}>
       <Glas als="section" class="tafel" aria-live="polite">
         <p class="gruppe">{projekt.gruppe.titel}</p>
         <h2>{projekt.name}</h2>
         <p class="satz">{projekt.satz}</p>
         <div class="tasten">
-          <Taste haupt symbol={HANDLUNGSSYMBOL[projekt.handlung]} text={t.handlung[projekt.handlung]} ziel={projekt.ziel} />
-          <Taste symbol="info" text={t.mehr} ziel={projekt.seite} />
+          <Taste haupt symbol={HANDLUNGSSYMBOL[projekt.handlung]} text={t.handlung[projekt.handlung]} ziel={projekt.ziel} wurf={effekt?.wurf} />
+          <Taste symbol="info" text={t.mehr} ziel={projekt.seite} wurf={effekt?.wurf} />
         </div>
         <div class="punkte-platz"><Punkte projekte={data.projekte} {stelle} {waehlen} text={t.auswahl} /></div>
       </Glas>
     </div>
-    <div class="leiste-platz"><Leiste projekte={data.projekte} {stelle} {waehlen} {t} /></div>
+    <div class="leiste-platz" bind:this={leistenplatz}><Leiste projekte={data.projekte} {stelle} {waehlen} {t} /></div>
   </div>
 {/if}
 

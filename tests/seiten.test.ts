@@ -28,11 +28,12 @@ const bild = (name: string): Bild => [{ quelle: `/${name}.webp`, breite: 800, ho
 const bilder = (kennung: string): Projektbilder => ({
   motiv: bild(`${kennung}-quer`),
   hoch: bild(`${kennung}-hoch`),
+  mitte: 0.5,
   fotos: [{ alt: { de: "Ansicht", en: "View" }, bild: { de: bild(`${kennung}-de`), en: bild(`${kennung}-en`) } }],
 });
 const bestand: Bildbestand = {
   projekte: new Map(sammlung.grosse.map((p) => [p.kennung, bilder(p.kennung)])),
-  szenen: new Map([["horizont", { motiv: bild("horizont-quer"), hoch: bild("horizont-hoch") }]]),
+  szenen: new Map([["horizont", { motiv: bild("horizont-quer"), hoch: bild("horizont-hoch"), mitte: 0.5 }]]),
   buecher: new Map(sammlung.buecher.map((b) => [b.kennung, bild(b.kennung)])),
 };
 

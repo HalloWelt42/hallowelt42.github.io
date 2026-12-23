@@ -3,6 +3,7 @@
   import { replaceState } from "$app/navigation";
   import { page } from "$app/state";
   import { HANDLUNGSSYMBOL } from "../../../lib/bereiche";
+  import { EFFEKTE } from "../../../lib/effekte/projekte";
   import { mittigRollen } from "../../../lib/rollen";
   import { TEXTE } from "../../../lib/sprache/texte";
   import Kachel from "../../../teile/Kachel.svelte";
@@ -56,7 +57,7 @@
     {#each grosse as projekt, i (projekt.kennung)}
       <div class={{ breit: liegtBreit(i) }}>
         <Kachel name={projekt.name} satz={projekt.satz} ziel={projekt.seite} foto={projekt.foto} breit={liegtBreit(i)}>
-          {#snippet taste()}<Taste haupt={i === 0} symbol={HANDLUNGSSYMBOL[projekt.handlung]} text={t.handlung[projekt.handlung]} ziel={projekt.ziel} />{/snippet}
+          {#snippet taste()}<Taste haupt={i === 0} symbol={HANDLUNGSSYMBOL[projekt.handlung]} text={t.handlung[projekt.handlung]} ziel={projekt.ziel} wurf={EFFEKTE[projekt.kennung]?.wurf} />{/snippet}
         </Kachel>
       </div>
     {/each}

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Wurf } from "../lib/effekte/modell";
+  import { wurfBeimKlick } from "../lib/effekte/werfen";
   import { tastenklang } from "../lib/klang/tastenklang";
   import type { Symbolname } from "../lib/symbole";
   import Zeichen from "./Zeichen.svelte";
@@ -23,13 +25,20 @@
     /** Der Link lädt eine Datei herunter */
     datei?: boolean;
     klick?: (ereignis: MouseEvent) => void;
+    /** Effekt beim Klick, passend zum Projekt der Taste */
+    wurf?: Wurf;
   }
-  let { text, symbol, nurSymbol = false, kurz, gestapelt = false, haupt = false, gewaehlt, ziel, zielsprache, datei = false, klick }: Props = $props();
+  let { text, symbol, nurSymbol = false, kurz, gestapelt = false, haupt = false, gewaehlt, ziel, zielsprache, datei = false, klick, wurf }: Props = $props();
 
   const klassen = $derived(["taste", { haupt, gewaehlt, gestapelt, "nur-symbol": nurSymbol || kurz !== undefined }]);
   const name = $derived(nurSymbol || kurz !== undefined ? text : undefined);
   /** Fremde Seiten und Dateien gehören nicht zum Bau und nicht in die Vorschau des Links */
   const auswaerts = $derived(ziel !== undefined && (datei || /^https?:|\.pdf$/.test(ziel)));
+
+  function gedrueckt(ereignis: MouseEvent) {
+    klick?.(ereignis);
+    if (wurf) wurfBeimKlick(wurf, ereignis);
+  }
 </script>
 
 {#snippet inhalt()}
@@ -39,10 +48,10 @@
 {/snippet}
 
 {#if ziel !== undefined}
-  <a class={klassen} href={ziel} rel={auswaerts ? "external" : undefined} hreflang={zielsprache} download={datei ? "" : undefined} onclick={klick} {@attach tastenklang}
+  <a class={klassen} href={ziel} rel={auswaerts ? "external" : undefined} hreflang={zielsprache} download={datei ? "" : undefined} onclick={gedrueckt} {@attach tastenklang}
     title={name} aria-label={name} aria-current={gewaehlt ? "page" : undefined}>{@render inhalt()}</a>
 {:else}
-  <button type="button" class={klassen} onclick={klick} {@attach tastenklang} title={name} aria-label={name} aria-pressed={gewaehlt}>{@render inhalt()}</button>
+  <button type="button" class={klassen} onclick={gedrueckt} {@attach tastenklang} title={name} aria-label={name} aria-pressed={gewaehlt}>{@render inhalt()}</button>
 {/if}
 
 <style>

@@ -82,7 +82,7 @@ export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestan
       handlung: p.handlung,
       ...(p.ziel === repo ? {} : { quelltext: repo }),
       foto: bilder.fotos[0].bild[sprache],
-      szene: { motiv: bilder.motiv, hoch: bilder.hoch },
+      szene: { motiv: bilder.motiv, hoch: bilder.hoch, mitte: bilder.mitte },
       beschreibung: p.beschreibung[sprache],
       staerken: p.staerken.map((s) => ({ symbol: s.symbol, titel: s.titel[sprache], text: s.text[sprache] })),
       videos: p.videos.map((v) => ({ youtube: v.youtube, titel: v.titel[sprache] })),

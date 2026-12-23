@@ -21,7 +21,7 @@
     {#if laeuft}
       <iframe src="https://www.youtube-nocookie.com/embed/{youtube}?autoplay=1" title={titel} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     {:else}
-      <Motiv bilder={{ motiv: szene.motiv, hoch: szene.motiv }} />
+      <Motiv bilder={{ ...szene, hoch: szene.motiv }} />
       <div class="start"><Taste symbol="abspielen" text={t.videoAbspielen} klick={() => (laeuft = true)} /></div>
     {/if}
   </div>

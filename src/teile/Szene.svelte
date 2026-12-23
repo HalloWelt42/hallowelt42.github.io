@@ -1,23 +1,29 @@
 <script lang="ts">
+  import { prefersReducedMotion } from "svelte/motion";
+  import { MediaQuery } from "svelte/reactivity";
   import { szeneLaden } from "../lib/bilder/laden";
   import type { Szenenbild } from "../lib/bilder/modell";
+  import type { Rechteck, Spiel } from "../lib/effekte/modell";
   import Motiv from "./Motiv.svelte";
+  import Szenenspiel from "./Szenenspiel.svelte";
 
   /** Fester Hintergrund einer Seite. Ein neues Bild blendet erst über, wenn es fertig geladen ist. */
   interface Props {
     bild: Szenenbild;
     /** Dunkler Schleier: "schau" lässt das Motiv wirken, "lesen" nimmt es für Seiten mit viel Inhalt zurück */
     schleier: "schau" | "lesen";
+    /** Bewegung im Motiv; "frei" nennt die Fläche ohne Glas. Dazu folgt das Motiv leicht dem Zeiger. */
+    bewegung?: { readonly spiel: Spiel; readonly frei: () => Rechteck };
   }
-  let { bild, schleier }: Props = $props();
+  let { bild, schleier, bewegung }: Props = $props();
 
   // svelte-ignore state_referenced_locally
-  let gezeigt = $state.raw(bild);
+  let gezeigt = $state.raw({ bild, bewegung });
 
   $effect(() => {
-    const neu = bild;
+    const neu = { bild, bewegung };
     let gilt = true;
-    void szeneLaden(neu).then(() => {
+    void szeneLaden(neu.bild).then(() => {
       if (gilt) gezeigt = neu;
     });
     return () => {
@@ -26,21 +32,43 @@
   });
 
   const DAUER = 600;
-  const weich = (_: Element) => ({ duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : DAUER, css: (t: number) => `opacity: ${t}` });
+  const weich = (_: Element) => ({ duration: prefersReducedMotion.current ? 0 : DAUER, css: (t: number) => `opacity: ${t}` });
   // Das alte Bild bleibt voll stehen, bis das neue es verdeckt; sonst schiene in der Mitte der Grund durch
   const stehen = (_: Element) => ({ duration: DAUER });
+
+  const zeiger = new MediaQuery("(hover: hover) and (pointer: fine)", false);
+  const wandert = $derived(bewegung !== undefined && zeiger.current && !prefersReducedMotion.current);
+  /** Abstand des Zeigers von der Mitte des Fensters, -1 bis 1 */
+  let abstand = $state.raw({ x: 0, y: 0 });
+  function folgen(e: PointerEvent) {
+    if (wandert) abstand = { x: (2 * e.clientX) / innerWidth - 1, y: (2 * e.clientY) / innerHeight - 1 };
+  }
+
+  let ebene = $state.raw<HTMLElement>();
+  const motivflaeche = () => {
+    const lage = ebene?.querySelector<HTMLElement>(".lage");
+    return { breite: lage?.offsetWidth ?? 0, hoehe: lage?.offsetHeight ?? 0 };
+  };
 </script>
 
+<svelte:window onpointermove={folgen} />
+
 <div class={["szene", schleier]}>
-  {#key gezeigt.motiv[0].quelle}
-    <div class="lage" in:weich out:stehen><Motiv bilder={gezeigt} sofort /></div>
-  {/key}
+  <div class={["ebene", { wandert }]} bind:this={ebene} style:--x={abstand.x} style:--y={abstand.y}>
+    {#key gezeigt.bild.motiv[0].quelle}
+      <div class="lage" in:weich out:stehen><Motiv bilder={gezeigt.bild} sofort /></div>
+    {/key}
+    <div class="schleier"></div>
+    {#if ebene && gezeigt.bewegung && !prefersReducedMotion.current}<Szenenspiel bild={gezeigt.bild} {...gezeigt.bewegung} {motivflaeche} />{/if}
+  </div>
 </div>
 
 <style>
   .szene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--grund); }
-  .szene::after { content: ""; position: absolute; inset: 0; background: var(--schleier); }
-  .lage { position: absolute; inset: 0; }
+  .ebene, .lage { position: absolute; inset: 0; }
+  /* Etwas größer als das Fenster, damit beim Mitwandern kein Rand auftaucht */
+  .wandert { scale: 1.03; translate: calc(var(--x) * -1.1%) calc(var(--y) * -1.1%); transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .schleier { position: absolute; inset: -2%; background: var(--schleier); }
   .schau { --schleier: var(--schleier-schau); }
   .lesen { --schleier: var(--schleier-lesen); }
 

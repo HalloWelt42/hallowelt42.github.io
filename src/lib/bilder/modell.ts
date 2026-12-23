@@ -14,6 +14,8 @@ export type Bild = readonly [Groesse, ...Groesse[]];
 export interface Szenenbild {
   readonly motiv: Bild;
   readonly hoch: Bild;
+  /** Mitte des Hochformats im Motiv, als Anteil der Breite */
+  readonly mitte: number;
 }
 
 export interface Foto {
