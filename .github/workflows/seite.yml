@@ -1,0 +1,62 @@
+# Seite auf GitHub Pages: bei jedem Push und einmal am Tag, damit Projektdaten und Sterne stimmen
+name: Seite
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROFIL: ${{ github.workspace }}/profil
+    steps:
+      - uses: actions/checkout@v4
+      # Namen, Texte und Links der Projekte stehen nur im Profil
+      - uses: actions/checkout@v4
+        with:
+          repository: HalloWelt42/HalloWelt42
+          path: profil
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: npm run build
+      # Die Bücher liegen als Dateien am Release, nicht in der Versionsgeschichte. Aus der Seite heraus öffnet sie der Browser, statt sie zu laden
+      - run: gh release download buecher --repo "$GITHUB_REPOSITORY" --pattern '*.pdf' --dir dist/buecher
+      # Fußzeile, Installation als App und Betrieb ohne Netz
+      - uses: HalloWelt42/appkern/oberflaeche/oeffentlich@oeffentlich-1
+        with:
+          ordner: dist
+          name: HalloWelt42
+          dienst: true
+      - run: node werkzeug/sperre.mjs dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  ausliefern:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
