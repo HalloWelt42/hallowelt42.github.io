@@ -13,6 +13,7 @@ npm run build
 
 - `npm run dev` startet die Seite zum Entwickeln
 - `npm run muster` zeigt alle Bausteine auf einer Musterseite
+- `python3 werkzeug/bilder.py <ordner>` rechnet freigegebene Vorlagen in die Größen der Seite um. Der Bau nimmt nur Bilder, deren Prüfsumme in `bilder/freigabe.json` steht
 - `npm test` und `npm run check` prüfen Daten und Typen
 
 ## Lizenz

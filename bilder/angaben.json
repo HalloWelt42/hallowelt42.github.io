@@ -1,0 +1,176 @@
+{
+  "puzzta": {
+    "mitte": 0.5,
+    "fotos": [
+      {
+        "de": "Auswahl der Puzzlebilder",
+        "en": "Choosing a puzzle picture"
+      },
+      {
+        "de": "Ein angefangenes Puzzle, daneben der Kasten mit den Teilen",
+        "en": "A puzzle in progress next to the box of pieces"
+      }
+    ]
+  },
+  "countdown": {
+    "mitte": 0.83,
+    "fotos": [
+      {
+        "de": "Countdown bis Neujahr mit großen Leuchtziffern",
+        "en": "Countdown to New Year in large glowing digits"
+      },
+      {
+        "de": "Feuerwerk mit Neujahrsgruß",
+        "en": "Fireworks with a New Year greeting"
+      }
+    ]
+  },
+  "radiohub": {
+    "mitte": 0.6,
+    "fotos": [
+      {
+        "de": "RadioHub mit Senderliste und Reglern",
+        "en": "RadioHub with its station list and controls"
+      }
+    ]
+  },
+  "tubevault": {
+    "mitte": 0.5,
+    "fotos": [
+      {
+        "de": "Bibliothek mit gesicherten Videos",
+        "en": "Library of saved videos"
+      },
+      {
+        "de": "Ein Video in der Wiedergabe",
+        "en": "A video in the player"
+      }
+    ]
+  },
+  "hifi-regler": {
+    "mitte": 0.6,
+    "fotos": [
+      {
+        "de": "Drehregler, Schalter und Kurvenanzeige im HiFi-Stil",
+        "en": "Knobs, switches and a waveform display in hi-fi style"
+      },
+      {
+        "de": "Verkabelte Geräte auf einem Board",
+        "en": "Wired-up devices on a board"
+      }
+    ]
+  },
+  "buecherfreunde": {
+    "mitte": 0.55,
+    "fotos": [
+      {
+        "de": "Regal mit Büchern und Angaben zum gewählten Buch",
+        "en": "Bookshelf with details of the selected book"
+      },
+      {
+        "de": "Eine Buchseite im Leser",
+        "en": "A page in the reader"
+      }
+    ]
+  },
+  "nachschlag": {
+    "mitte": 0.47,
+    "fotos": [
+      {
+        "de": "Suche über alle Quellen, darunter Artikel zum Stöbern",
+        "en": "Search across all sources, with articles to browse"
+      },
+      {
+        "de": "Ein Artikel mit Inhaltsverzeichnis",
+        "en": "An article with its table of contents"
+      }
+    ]
+  },
+  "markdowncraft": {
+    "mitte": 0.74,
+    "fotos": [
+      {
+        "de": "Handschrift auf liniertem Papier, mit Kreis und Pfeil",
+        "en": "Handwriting on lined paper with a circle and an arrow"
+      },
+      {
+        "de": "Eine Notiz mit Listen und Tabelle im Editor",
+        "en": "A note with lists and a table in the editor"
+      },
+      {
+        "de": "Dieselbe Notiz in dunkler Darstellung",
+        "en": "The same note in dark mode"
+      }
+    ]
+  },
+  "strukturblick": {
+    "mitte": 0.5,
+    "fotos": [
+      {
+        "de": "Eine Datei mit Bestellungen als Baum",
+        "en": "A file of orders shown as a tree"
+      },
+      {
+        "de": "Dieselbe Datei als Graph",
+        "en": "The same file shown as a graph"
+      }
+    ]
+  },
+  "designkatalog": {
+    "mitte": 0.6,
+    "fotos": [
+      {
+        "de": "Übersicht der Designs",
+        "en": "Overview of the designs"
+      }
+    ]
+  },
+  "kellerwolke": {
+    "mitte": 0.5,
+    "fotos": [
+      {
+        "de": "Ordner mit Bildern als Kacheln",
+        "en": "A folder of pictures as tiles"
+      },
+      {
+        "de": "Ordner und Dateien als Liste",
+        "en": "Folders and files as a list"
+      }
+    ]
+  },
+  "pinnwand": {
+    "mitte": 0.58,
+    "fotos": [
+      {
+        "de": "Board mit Aufgaben in Spalten",
+        "en": "Board with tasks in columns"
+      },
+      {
+        "de": "Dieselben Aufgaben auf der Zeitachse",
+        "en": "The same tasks on a timeline"
+      }
+    ]
+  },
+  "scanstation": {
+    "mitte": 0.6,
+    "fotos": [
+      {
+        "de": "Ein Stapel gescannter Seiten",
+        "en": "A stack of scanned pages"
+      }
+    ]
+  },
+  "favmanager": {
+    "mitte": 0.42,
+    "fotos": [
+      {
+        "de": "Schnellwahl mit Kacheln",
+        "en": "Speed dial with tiles"
+      },
+      {
+        "de": "Alle Favoriten als Liste",
+        "en": "All favourites as a list"
+      }
+    ]
+  }
+}

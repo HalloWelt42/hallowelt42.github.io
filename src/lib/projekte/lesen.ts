@@ -42,8 +42,8 @@ const datei = z.object({
 type Eintrag = z.infer<typeof projekt>;
 
 export class DatenFehler extends Error {
-  constructor(readonly befunde: readonly string[]) {
-    super(`projekte.toml passt nicht zur Seite:\n${befunde.map((b) => `- ${b}`).join("\n")}`);
+  constructor(readonly befunde: readonly string[], quelle = "projekte.toml") {
+    super(`${quelle} passt nicht zur Seite:\n${befunde.map((b) => `- ${b}`).join("\n")}`);
     this.name = "DatenFehler";
   }
 }

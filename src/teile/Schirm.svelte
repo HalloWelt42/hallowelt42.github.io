@@ -2,6 +2,9 @@
   /** Rahmen für Bilder, wie ein eingelassener Bildschirm. Das Seitenverhältnis steht fest, bevor das Bild da ist. */
   interface Props {
     quelle: string;
+    /** weitere Größen desselben Bilds für srcset, dazu die Breite in der Seite */
+    groessen?: string;
+    breite?: string;
     alt: string;
     verhaeltnis?: string;
     /** schmaler Rand für Kacheln */
@@ -9,11 +12,11 @@
     /** sofort laden, nur für das erste Bild einer Seite */
     sofort?: boolean;
   }
-  let { quelle, alt, verhaeltnis = "16 / 10", schmal = false, sofort = false }: Props = $props();
+  let { quelle, groessen, breite, alt, verhaeltnis = "16 / 10", schmal = false, sofort = false }: Props = $props();
 </script>
 
 <div class={["schirm", { schmal }]} style:aspect-ratio={verhaeltnis}>
-  <img src={quelle} {alt} loading={sofort ? "eager" : "lazy"} decoding="async" />
+  <img src={quelle} srcset={groessen} sizes={breite} {alt} loading={sofort ? "eager" : "lazy"} decoding="async" />
 </div>
 
 <style>
