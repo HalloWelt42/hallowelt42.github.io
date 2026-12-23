@@ -55,5 +55,22 @@ test("Videos sind freiwillig, eine Adresse statt der Kennung fällt auf", () => 
 
 test("die Datei des Profils ohne Angaben für die Seite ergibt eine leere Sammlung", () => {
   const profil = '[[gruppe]]\n[[gruppe.projekt]]\nname = "A"\nicon = "a.svg"\nrepo = "a"\n';
-  expect(sammlungLesen(profil)).toEqual({ gruppen: [], grosse: [], kleine: [] });
+  expect(sammlungLesen(profil)).toEqual({ gruppen: [], grosse: [], kleine: [], buecher: [] });
+});
+
+test("Bücher bringen Seiten und den Link zum Begleitmaterial mit", () => {
+  expect(sammlungLesen(DATEN).buecher).toEqual([
+    {
+      kennung: "erstes-buch",
+      titel: "Erstes Buch",
+      untertitel: "Mit Quelltexten",
+      seiten: 120,
+      satz: { de: "Ein Satz zum Buch", en: "One sentence about the book" },
+      begleitmaterial: `${KONTO}/erstes-buch-material`,
+    },
+  ]);
+});
+
+test("ein unbekanntes Symbol fällt auf", () => {
+  expect(befunde('symbol = "bilder"', 'symbol = "einhorn"').join()).toContain('Symbol "einhorn" gibt es nicht');
 });

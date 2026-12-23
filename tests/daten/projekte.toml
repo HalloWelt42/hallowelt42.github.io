@@ -10,6 +10,14 @@ titel = { de = "Spiele und Spaß", en = "Games and fun" }
 kennung = "alltag"
 titel = { de = "Alltag", en = "Everyday" }
 
+[[buch]]
+kennung = "erstes-buch"
+titel = "Erstes Buch"
+untertitel = "Mit Quelltexten"
+seiten = 120
+satz = { de = "Ein Satz zum Buch", en = "One sentence about the book" }
+begleitmaterial = "erstes-buch-material"
+
 [[gruppe]]
 titel = "Gruppe im Profil"
 text = "Gilt nur dort."
@@ -28,7 +36,7 @@ platz = 2
 handlung = "einrichten"
 satz = { de = "Ein zweites großes Projekt", en = "A second big project" }
 beschreibung = { de = "Beschreibung", en = "Description" }
-staerken = [{ symbol = "images", titel = { de = "Bilder", en = "Images" }, text = { de = "viele davon", en = "lots of them" } }]
+staerken = [{ symbol = "bilder", titel = { de = "Bilder", en = "Images" }, text = { de = "viele davon", en = "lots of them" } }]
 
 [[gruppe.projekt]]
 name = "Erstes Beispiel"
@@ -46,7 +54,7 @@ platz = 1
 handlung = "spielen"
 satz = { de = "Ein großes Projekt", en = "A big project" }
 beschreibung = { de = "Beschreibung", en = "Description" }
-staerken = [{ symbol = "images", titel = { de = "Bilder", en = "Images" }, text = { de = "viele davon", en = "lots of them" } }]
+staerken = [{ symbol = "bilder", titel = { de = "Bilder", en = "Images" }, text = { de = "viele davon", en = "lots of them" } }]
 videos = [{ youtube = "abcdefghijk", titel = { de = "Vorführung", en = "Demo" } }]
 
 [[gruppe.projekt]]

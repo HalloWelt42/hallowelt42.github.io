@@ -1,6 +1,7 @@
 import { parse } from "smol-toml";
 import { z } from "zod";
-import { HANDLUNGEN, type GrossesProjekt, type Gruppe, type KleinesProjekt, type Sammlung } from "./modell";
+import { istSymbol } from "../symbole";
+import { HANDLUNGEN, type Buch, type GrossesProjekt, type Gruppe, type KleinesProjekt, type Sammlung } from "./modell";
 
 /**
  * Liest die projekte.toml des GitHub-Profils. Sie ist die einzige Wahrheit für Namen, Texte und Links.
@@ -13,6 +14,8 @@ const wort = z.string().trim().min(1);
 const zweisprachig = z.strictObject({ de: wort, en: wort });
 const kennung = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "nur Kleinbuchstaben, Ziffern und Bindestriche");
 
+const symbol = z.string().refine(istSymbol, { error: (e) => `Symbol "${String(e.input)}" gibt es nicht` });
+
 const grundfelder = { kennung, gruppe: kennung, satz: zweisprachig };
 const seite = z.discriminatedUnion("art", [
   z.strictObject({
@@ -21,16 +24,19 @@ const seite = z.discriminatedUnion("art", [
     platz: z.int().positive(),
     handlung: z.enum(HANDLUNGEN),
     beschreibung: zweisprachig,
-    staerken: z.array(z.strictObject({ symbol: wort, titel: zweisprachig, text: zweisprachig })).min(1),
+    staerken: z.array(z.strictObject({ symbol, titel: zweisprachig, text: zweisprachig })).min(1),
     videos: z.array(z.strictObject({ youtube: z.string().regex(/^[\w-]{11}$/, "keine Videokennung"), titel: zweisprachig })).default([]),
   }),
   z.strictObject({ art: z.literal("klein"), ...grundfelder }),
 ]);
 
+const buch = z.strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive(), satz: zweisprachig, begleitmaterial: wort.optional() });
+
 // Die Datei gehört dem Profil: Felder, die nur dort gelten, werden überlesen
 const projekt = z.object({ name: wort, icon: wort, repo: wort, link: z.url().optional(), seite: seite.optional() });
 const datei = z.object({
   seitengruppe: z.array(z.strictObject({ kennung, titel: zweisprachig })).default([]),
+  buch: z.array(buch).default([]),
   gruppe: z.array(z.object({ projekt: z.array(projekt).default([]) })).default([]),
 });
 type Eintrag = z.infer<typeof projekt>;
@@ -52,9 +58,11 @@ export function sammlungLesen(toml: string): Sammlung {
   const grosse = alle.flatMap((e) => gross(e) ?? []).sort((a, b) => a.platz - b.platz);
   const kleine = alle.flatMap((e) => klein(e) ?? []);
 
-  const befunde = zusammenhaenge(gruppen, grosse, kleine);
+  const buecher = gelesen.data.buch.map(alsBuch);
+
+  const befunde = zusammenhaenge(gruppen, grosse, kleine, buecher);
   if (befunde.length) throw new DatenFehler(befunde);
-  return { gruppen, grosse, kleine };
+  return { gruppen, grosse, kleine, buecher };
 }
 
 const grundlage = (e: Eintrag) => {
@@ -68,13 +76,17 @@ const gross = (e: Eintrag): GrossesProjekt | undefined =>
 const klein = (e: Eintrag): KleinesProjekt | undefined =>
   e.seite?.art === "klein" ? { ...grundlage(e), ...e.seite } : undefined;
 
+const alsBuch = ({ begleitmaterial, ...rest }: z.infer<typeof buch>): Buch =>
+  begleitmaterial ? { ...rest, begleitmaterial: `${KONTO}/${begleitmaterial}` } : rest;
+
 /** Prüfungen, die mehrere Einträge betreffen. */
-function zusammenhaenge(gruppen: Gruppe[], grosse: GrossesProjekt[], kleine: KleinesProjekt[]): string[] {
+function zusammenhaenge(gruppen: Gruppe[], grosse: GrossesProjekt[], kleine: KleinesProjekt[], buecher: Buch[]): string[] {
   const alle = [...grosse, ...kleine];
   const bekannt = new Set(gruppen.map((g) => g.kennung));
   return [
     ...doppelte(gruppen.map((g) => g.kennung)).map((k) => `Gruppe "${k}" steht mehrfach da`),
     ...doppelte(alle.map((p) => p.kennung)).map((k) => `Kennung "${k}" ist mehrfach vergeben`),
+    ...doppelte(buecher.map((b) => b.kennung)).map((k) => `Buch "${k}" steht mehrfach da`),
     ...doppelte(grosse.map((p) => p.platz)).map((n) => `Platz ${n} ist mehrfach vergeben`),
     ...alle.filter((p) => !bekannt.has(p.gruppe)).map((p) => `${p.name}: Gruppe "${p.gruppe}" gibt es nicht`),
   ];

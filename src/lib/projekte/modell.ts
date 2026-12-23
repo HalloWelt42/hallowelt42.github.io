@@ -1,4 +1,5 @@
 import type { Zweisprachig } from "../sprache/sprachen";
+import type { Symbolname } from "../symbole";
 
 /** Was die Haupttaste eines Projekts tut; die Beschriftung kommt aus den Texten der Oberfläche. */
 export const HANDLUNGEN = ["spielen", "ansehen", "anhoeren", "ausprobieren", "einrichten", "installieren"] as const;
@@ -26,7 +27,7 @@ interface Grundlage {
 }
 
 export interface Staerke {
-  readonly symbol: string;
+  readonly symbol: Symbolname;
   readonly titel: Zweisprachig;
   readonly text: Zweisprachig;
 }
@@ -56,10 +57,22 @@ export interface KleinesProjekt extends Grundlage {
 
 export type Projekt = GrossesProjekt | KleinesProjekt;
 
-/** Alles, was die Seite über die Projekte weiß; Projekte in der Reihenfolge der Anzeige. */
+/** Ein Buch aus dem Regal. Die Bücher sind auf Deutsch geschrieben, deshalb gibt es Titel und Untertitel nur einmal. */
+export interface Buch {
+  readonly kennung: string;
+  readonly titel: string;
+  readonly untertitel: string;
+  readonly seiten: number;
+  readonly satz: Zweisprachig;
+  /** Adresse des Repos mit Quelltexten zum Buch */
+  readonly begleitmaterial?: string;
+}
+
+/** Alles, was die Seite über Projekte und Bücher weiß, in der Reihenfolge der Anzeige. */
 export interface Sammlung {
   readonly gruppen: readonly Gruppe[];
   readonly grosse: readonly GrossesProjekt[];
   readonly kleine: readonly KleinesProjekt[];
+  readonly buecher: readonly Buch[];
 }
 
