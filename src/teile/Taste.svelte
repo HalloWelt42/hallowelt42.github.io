@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { klang } from "../lib/klang/klang.svelte";
+  import { tastenklang } from "../lib/klang/tastenklang";
   import type { Symbolname } from "../lib/symbole";
-  import Symbol from "./Symbol.svelte";
+  import Zeichen from "./Zeichen.svelte";
   import Umlauf from "./Umlauf.svelte";
 
   /** Metallkappe. Mit "ziel" ein Link, sonst ein Knopf. Je Ansicht gibt es höchstens eine Haupttaste. */
@@ -10,35 +10,39 @@
     symbol?: Symbolname;
     /** zeigt nur das Symbol, der Text bleibt für Vorleseprogramme und als Hinweis */
     nurSymbol?: boolean;
+    /** steht statt des Textes auf der Kappe, der volle Text bleibt als Hinweis */
+    kurz?: string;
+    /** Symbol über dem Text, für die Leiste am Telefon */
+    gestapelt?: boolean;
     haupt?: boolean;
     /** gewählt in einer Reihe von Tasten; ohne Angabe ist die Taste keine Wahl */
     gewaehlt?: boolean;
     ziel?: string;
+    /** Sprache der Seite, zu der ein Link führt, wenn sie von dieser abweicht */
+    zielsprache?: string;
+    /** Der Link lädt eine Datei herunter */
+    datei?: boolean;
     klick?: (ereignis: MouseEvent) => void;
   }
-  let { text, symbol, nurSymbol = false, haupt = false, gewaehlt, ziel, klick }: Props = $props();
+  let { text, symbol, nurSymbol = false, kurz, gestapelt = false, haupt = false, gewaehlt, ziel, zielsprache, datei = false, klick }: Props = $props();
 
-  const klassen = $derived(["taste", { haupt, gewaehlt, "nur-symbol": nurSymbol }]);
-  const name = $derived(nurSymbol ? text : undefined);
-
-  // Beim Tippen meldet der Finger ebenfalls "darüber"; den Klang dafür gibt es nur mit der Maus
-  const darueber = (e: PointerEvent) => e.pointerType === "mouse" && klang.spielen("raste");
-  const gedrueckt = (e: MouseEvent) => {
-    klang.spielen("tastendruck");
-    klick?.(e);
-  };
+  const klassen = $derived(["taste", { haupt, gewaehlt, gestapelt, "nur-symbol": nurSymbol || kurz !== undefined }]);
+  const name = $derived(nurSymbol || kurz !== undefined ? text : undefined);
+  /** Fremde Seiten und Dateien gehören nicht zum Bau und nicht in die Vorschau des Links */
+  const auswaerts = $derived(ziel !== undefined && (datei || /^https?:|\.pdf$/.test(ziel)));
 </script>
 
 {#snippet inhalt()}
   <Umlauf />
-  {#if symbol}<Symbol name={symbol} />{/if}
-  {#if !nurSymbol}<span class="text">{text}</span>{/if}
+  {#if symbol}<Zeichen name={symbol} />{/if}
+  {#if !nurSymbol}<span class="text">{kurz ?? text}</span>{/if}
 {/snippet}
 
 {#if ziel !== undefined}
-  <a class={klassen} href={ziel} onpointerenter={darueber} onclick={gedrueckt} title={name} aria-label={name} aria-current={gewaehlt ? "page" : undefined}>{@render inhalt()}</a>
+  <a class={klassen} href={ziel} rel={auswaerts ? "external" : undefined} hreflang={zielsprache} download={datei ? "" : undefined} onclick={klick} {@attach tastenklang}
+    title={name} aria-label={name} aria-current={gewaehlt ? "page" : undefined}>{@render inhalt()}</a>
 {:else}
-  <button type="button" class={klassen} onpointerenter={darueber} onclick={gedrueckt} title={name} aria-label={name} aria-pressed={gewaehlt}>{@render inhalt()}</button>
+  <button type="button" class={klassen} onclick={klick} {@attach tastenklang} title={name} aria-label={name} aria-pressed={gewaehlt}>{@render inhalt()}</button>
 {/if}
 
 <style>
@@ -67,7 +71,8 @@
     --umlauf-tempo: var(--umlauf-zeit);
   }
   .taste > :global(svg), .text { position: relative; }
-  .nur-symbol { padding: 0; width: 3rem; }
+  .nur-symbol { padding: 0; width: 3rem; flex: none; }
+  .gestapelt { flex-direction: column; gap: 0.2rem; min-width: 0; min-height: 3.625rem; padding: 0.6rem 0.25rem 0.35rem; font-size: 0.9375rem; }
 
   .haupt {
     background: var(--haupt), var(--flaeche);

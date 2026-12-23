@@ -4,8 +4,11 @@
   import Schirm from "../src/teile/Schirm.svelte";
   import Taste from "../src/teile/Taste.svelte";
   import TonTaste from "../src/teile/TonTaste.svelte";
+  import type { Bild } from "../src/lib/bilder/modell";
   import symbol from "./symbol.svg";
   import szene from "./szene.svg";
+
+  const BILD: Bild = [{ quelle: szene, breite: 1600, hoehe: 1000 }];
 
   const REIHE = ["Alles", "Spiele und Spaß", "Alltag"];
   let wahl = $state("Alles");
@@ -31,20 +34,20 @@
   </Glas>
 
   <div class="zwei">
-    <Glas als="section" class="feld"><h2>Schirm</h2><div class="einschub"><Schirm quelle={szene} alt="Berge im Abendlicht" sofort /></div></Glas>
+    <Glas als="section" class="feld"><h2>Schirm</h2><div class="einschub"><Schirm bild={BILD} breite="50vw" alt="Berge im Abendlicht" sofort /></div></Glas>
     <Glas als="section" class="feld" dicht><h2>Glas ohne Unschärfe</h2><p>Für Flächen über bewegten Teilen und für schwache Geräte.</p></Glas>
   </div>
 
   <h2>Kacheln</h2>
   <div class="raster">
-    <Kachel art="gross" name="Erstes Beispiel" satz="Ein großes Projekt" ziel="#eins" bild={szene} />
-    <Kachel art="gross" name="Zweites Beispiel" satz="Mit einem längeren Satz, der auch einmal in die zweite Zeile läuft" ziel="#zwei" bild={szene} />
-    <Kachel art="gross" name="Donaudampfschifffahrt" satz="Langer Name" ziel="#drei" bild={szene} />
+    <Kachel name="Erstes Beispiel" satz="Ein großes Projekt" ziel="#eins" foto={BILD} />
+    <Kachel name="Zweites Beispiel" satz="Mit einem längeren Satz, der auch einmal in die zweite Zeile läuft" ziel="#zwei" foto={BILD} />
+    <Kachel name="Donaudampfschifffahrt" satz="Langer Name" ziel="#drei" foto={BILD} />
   </div>
   <div class="raster">
-    <Kachel art="klein" name="Kleines Beispiel" satz="Nur ein Satz" ziel="#vier" bild={symbol} />
-    <Kachel art="klein" name="Noch eins" satz="Symbol und Text stehen immer in einer Flucht" ziel="#fuenf" bild={symbol} />
-    <Kachel art="klein" name="Und eins" satz="Kurz" ziel="#sechs" bild={symbol} />
+    <Kachel name="Kleines Beispiel" satz="Nur ein Satz" ziel="#vier" icon={symbol} />
+    <Kachel name="Noch eins" satz="Symbol und Text stehen immer in einer Flucht" ziel="#fuenf" icon={symbol} />
+    <Kachel name="Und eins" satz="Kurz" ziel="#sechs" icon={symbol} />
   </div>
 </main>
 

@@ -1,1109 +1,1277 @@
 {
-  "buecherfreunde": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "buecherfreunde/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "9d710098d9b3684cc4d4f69b9117d9a4d5e6df7285305799df930c717da1c146"
-          },
-          {
-            "datei": "buecherfreunde/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "8369843098432ceccbe8707b48d9f29a46e992b0d95c28708aa71b54a8028f8f"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "buecherfreunde/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "ca129ea838a17989fc4022a4a054f2b5b78c38411198c2edc6c69dd279cca4ed"
-          },
-          {
-            "datei": "buecherfreunde/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "011a22d1db92e094ee440586bf26a1d58ffc8e4c923ad71ad114b7c9ca262977"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "buecherfreunde/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 320,
-        "sha256": "369f0575fe13de72707dc10f7c2f3907abe17e5734bb3f72d78ad82518146bdd"
-      },
-      {
-        "datei": "buecherfreunde/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 853,
-        "sha256": "67a599662574334d8948135e293252e7d878df729e859c4a5c30c2fa27617731"
-      },
-      {
-        "datei": "buecherfreunde/motiv-1536.webp",
-        "breite": 1536,
-        "hoehe": 1024,
-        "sha256": "d3dcd8e2aba5a1d10d4278fcacc8be1172cc43c33d83464a20d2e82c98acc2d9"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "buecherfreunde/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "f5267267b6fc00359e3530fa77ccd0d281fd986e0e02a8c1378db0ed9a2092dd"
-      },
-      {
-        "datei": "buecherfreunde/hoch-576.webp",
-        "breite": 576,
-        "hoehe": 1024,
-        "sha256": "1b524f5aad24806958bdec4445d4090bfc0ccae05fb9fe2fec245d23f120f072"
-      }
-    ]
+  "projekte": {
+    "buecherfreunde": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/buecherfreunde/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "9d710098d9b3684cc4d4f69b9117d9a4d5e6df7285305799df930c717da1c146"
+            },
+            {
+              "datei": "projekte/buecherfreunde/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "8369843098432ceccbe8707b48d9f29a46e992b0d95c28708aa71b54a8028f8f"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/buecherfreunde/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "ca129ea838a17989fc4022a4a054f2b5b78c38411198c2edc6c69dd279cca4ed"
+            },
+            {
+              "datei": "projekte/buecherfreunde/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "011a22d1db92e094ee440586bf26a1d58ffc8e4c923ad71ad114b7c9ca262977"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/buecherfreunde/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 320,
+          "sha256": "369f0575fe13de72707dc10f7c2f3907abe17e5734bb3f72d78ad82518146bdd"
+        },
+        {
+          "datei": "projekte/buecherfreunde/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 853,
+          "sha256": "67a599662574334d8948135e293252e7d878df729e859c4a5c30c2fa27617731"
+        },
+        {
+          "datei": "projekte/buecherfreunde/motiv-1536.webp",
+          "breite": 1536,
+          "hoehe": 1024,
+          "sha256": "d3dcd8e2aba5a1d10d4278fcacc8be1172cc43c33d83464a20d2e82c98acc2d9"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/buecherfreunde/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "f5267267b6fc00359e3530fa77ccd0d281fd986e0e02a8c1378db0ed9a2092dd"
+        },
+        {
+          "datei": "projekte/buecherfreunde/hoch-576.webp",
+          "breite": 576,
+          "hoehe": 1024,
+          "sha256": "1b524f5aad24806958bdec4445d4090bfc0ccae05fb9fe2fec245d23f120f072"
+        }
+      ]
+    },
+    "countdown": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/countdown/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "574c7cd6643d896e8f918be85ef520c5d82a54844bce45e39b1689d16da00090"
+            },
+            {
+              "datei": "projekte/countdown/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "5203c22b7267331c23fe0ac52b1901ff0cc12539532ef8ae19bda1813b5ce45d"
+            }
+          ]
+        },
+        {
+          "nummer": 1,
+          "sprache": "en",
+          "groessen": [
+            {
+              "datei": "projekte/countdown/foto-1-en-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "5e4ca69ad86d6de346da4370c62ebdea42ad41296f71e1a730f63174e43ef655"
+            },
+            {
+              "datei": "projekte/countdown/foto-1-en-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "729c2b73c14b540eea4b024a8af949e3b3d16d60230a9398d5b43737134f5aad"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/countdown/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "09026a20d708a9223e3c66dfa9abcd32f612a11305b92fa89fc771581f91854a"
+            },
+            {
+              "datei": "projekte/countdown/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "089394903e920e1593dd3044d5522f3651df1065c43b6053a1832e0483287a58"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "en",
+          "groessen": [
+            {
+              "datei": "projekte/countdown/foto-2-en-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "f339c6d7eb3bedc72040ed38760821c2b2709d21e6b8108a527ec5a08e5f2da0"
+            },
+            {
+              "datei": "projekte/countdown/foto-2-en-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "a3d2ae1db7f4fba102d441a496765e5cf0994e00fb41cce4a5f0ac6fa94d1b9e"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/countdown/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 320,
+          "sha256": "d04db4abca2c44e07f51f18dd3bb4f2467ea062c52ff8c5d6bdbab1c875955e8"
+        },
+        {
+          "datei": "projekte/countdown/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 853,
+          "sha256": "6839dec6b3e653d3a12e0975d72065477fae7860be4b030ee8986fcbf943708e"
+        },
+        {
+          "datei": "projekte/countdown/motiv-1536.webp",
+          "breite": 1536,
+          "hoehe": 1024,
+          "sha256": "4fa7b95b7c518e60e578a2f3b9a6e671fd42eeaced23b571f5a82f27412f9827"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/countdown/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "dbc58bf326161bdb186d302702baa3272ce717786a84858d6e7e10f6b8dfc341"
+        },
+        {
+          "datei": "projekte/countdown/hoch-576.webp",
+          "breite": 576,
+          "hoehe": 1024,
+          "sha256": "d4c5cf0d694c7357f40c6e94a53e67829932807c2a966f732c03760c6698f3c4"
+        }
+      ]
+    },
+    "designkatalog": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/designkatalog/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "3164009cea9afe38a74317d7324e5b52ab545ed338f216520b0858040b78992f"
+            },
+            {
+              "datei": "projekte/designkatalog/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "92773da830433362bba590cf09ca5d2723cd7241c11bc0a19dee9f3b1c0c836c"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/designkatalog/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "c4fc25fa93d2be78ab4471d4a7eb3d44de148c21c2a3b7aef5a5d803e89adb2f"
+        },
+        {
+          "datei": "projekte/designkatalog/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "f0f6f8f9a851d7c2010dfc0fa581bedd2bc974dac2441764091d62075c09ed70"
+        },
+        {
+          "datei": "projekte/designkatalog/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "46be145eb6504f7acabe8bfa07e979f8aebb4764374d38b12bc3937f81dd593e"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/designkatalog/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "0fc5fbfc74a82e8f708ce713c48eda62424c10c30d5f9f87b927f7f4acb5a901"
+        },
+        {
+          "datei": "projekte/designkatalog/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "fd61f10153d54d9fef0deaabe71ae523f38c4015c48fcfe61b3ac6c46daa819f"
+        }
+      ]
+    },
+    "favmanager": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/favmanager/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "4afe0a83160c42b554fa29bceb73b2b1722bd286b27f5a743c21078387545851"
+            },
+            {
+              "datei": "projekte/favmanager/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "965af63aabe9a9851fab6afdfe40f956de31552d0122857ac1a6cb2daf9b6db0"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/favmanager/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "35edea63b546f1c4bf8dd7ff679beba94a9d2502be5dfae2750207d183b31117"
+            },
+            {
+              "datei": "projekte/favmanager/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "aaf095f56c19584474eae0216058d965c214e2fcb5ebea3b633cd8eb0fc5ef20"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/favmanager/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 320,
+          "sha256": "614775abab0b1f012be6446e934dd3ff605ece7b1c57ef7102c6d3645aa5ad40"
+        },
+        {
+          "datei": "projekte/favmanager/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 853,
+          "sha256": "3bbb71f08be170a74e2525b327070e46cde45b9e2e452fb69a11518b95a4049a"
+        },
+        {
+          "datei": "projekte/favmanager/motiv-1536.webp",
+          "breite": 1536,
+          "hoehe": 1024,
+          "sha256": "e47147e1c63426621e19d80a4f944668a679fb624cc665ab164d85a2f54116b9"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/favmanager/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "9f0d70dfd1d9df3e9168318280dfb18c039f6d97db589d5efc03c8647290d306"
+        },
+        {
+          "datei": "projekte/favmanager/hoch-576.webp",
+          "breite": 576,
+          "hoehe": 1024,
+          "sha256": "e75db127b9e89d50d50f4120a6f8d840a2ce95ad259387be5f6ef7a5525c50c2"
+        }
+      ]
+    },
+    "hifi-regler": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/hifi-regler/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "5973e2af019aa4d4ddf6acd0610d8a0a0d97d5d175993f699f39ff645b08a88e"
+            },
+            {
+              "datei": "projekte/hifi-regler/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "47e9577b29a17b54f97982716bae021f574932d05a22c24bb007d64b4aa10e69"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/hifi-regler/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "52fcea7ece1be3ff13eba04a678848f05b3eb03c131815f0301c68380e8d8944"
+            },
+            {
+              "datei": "projekte/hifi-regler/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "b3f5f7a92e0f54503f18544e8fcf301083f23cb0d29b5f92e4f0769a6d14ba7e"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/hifi-regler/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 320,
+          "sha256": "d094a982b702b5b5960ca312c398c46dcf83cec014070ac579f3387dec4f0673"
+        },
+        {
+          "datei": "projekte/hifi-regler/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 853,
+          "sha256": "57888159c0d4d3b300b0b58f4b4df8ba5159320540cd4da2266b22fca1b7fe80"
+        },
+        {
+          "datei": "projekte/hifi-regler/motiv-1536.webp",
+          "breite": 1536,
+          "hoehe": 1024,
+          "sha256": "3c8018963dc16f2413389e91dcea8b35610a39e960f47860365e9f7f24eee1ba"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/hifi-regler/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "1102ddf6e5e6dcda23dd92c97df01e09b7293c023cc2dffe1e0f0ff473a6006b"
+        },
+        {
+          "datei": "projekte/hifi-regler/hoch-576.webp",
+          "breite": 576,
+          "hoehe": 1024,
+          "sha256": "feda719095a9cdc6dc3325a4b4e80b7bad249f3e07fae372d80e31e749ffd79e"
+        }
+      ]
+    },
+    "kellerwolke": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/kellerwolke/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "988f9af0b37a8c3c5267ea7d0b0f876eafae4e05fcea1385f1c8bfee1a12aac3"
+            },
+            {
+              "datei": "projekte/kellerwolke/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "cdde7704b8b9e6fbc340b3f030940975af79bbc526dcc529ca67d592f3af7b3f"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/kellerwolke/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "4975cdd771b395e17cba1537d34b73b7a9fe9233244ed0f2a8eef62d0d1d4257"
+            },
+            {
+              "datei": "projekte/kellerwolke/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "efa90b2f2acb4b80a9e7af186d145197c3e00e74314288496d48eb56c1b151fa"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/kellerwolke/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "84d41590dcf6ef7f4ec427921c5b4ba8c09df4b0b14dd5e36bca8dc195de1fe0"
+        },
+        {
+          "datei": "projekte/kellerwolke/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "fa6a0899efbc4d79063125df225a6667d3eacc19b51215e84cf03b01df005556"
+        },
+        {
+          "datei": "projekte/kellerwolke/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "e431fef8399b8cac7d6ef986a108f0d2ef99df7508fc52ebde7b90d59b7bf587"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/kellerwolke/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "04eb9252b0afcbcb60bf1931187ef05fc17f2cfff12784417c5b04f6ba8bcea6"
+        },
+        {
+          "datei": "projekte/kellerwolke/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "cf7bb16a9844c05402dfb36abaaa3ff82a031e88ae466802e9eaf1956661de40"
+        }
+      ]
+    },
+    "markdowncraft": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/markdowncraft/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 556,
+              "sha256": "36e4cd638f3e392e779856222dcd198e2fba035a385b72626d96ebe80886dce4"
+            },
+            {
+              "datei": "projekte/markdowncraft/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1112,
+              "sha256": "93595d4d676f3a77e19f94a11f3aa85e47e014a4c4d22bb35d053bdd9264b45b"
+            }
+          ]
+        },
+        {
+          "nummer": 1,
+          "sprache": "en",
+          "groessen": [
+            {
+              "datei": "projekte/markdowncraft/foto-1-en-800.webp",
+              "breite": 800,
+              "hoehe": 556,
+              "sha256": "2a1bace1040e3663cfa3ba70f1b5f2170f26b12a22de55dd216a01091bf98e05"
+            },
+            {
+              "datei": "projekte/markdowncraft/foto-1-en-1600.webp",
+              "breite": 1600,
+              "hoehe": 1112,
+              "sha256": "faef39b993bfdee247a4ecba33271ba7c0a42155715684951eec338a9cd433a7"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/markdowncraft/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 556,
+              "sha256": "abad506418b14aca05034c9027ca0776aeddebb4531f80c4a09fdd64d25e94e2"
+            },
+            {
+              "datei": "projekte/markdowncraft/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1112,
+              "sha256": "5e0eb708efa047255f728480d55d5b9fa046a7f7d2a88bd2d9373f54d97b4a8c"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "en",
+          "groessen": [
+            {
+              "datei": "projekte/markdowncraft/foto-2-en-800.webp",
+              "breite": 800,
+              "hoehe": 556,
+              "sha256": "dae2d48206057415ea359983dba3d17e24f58a919a791c2a207f505d1de71e97"
+            },
+            {
+              "datei": "projekte/markdowncraft/foto-2-en-1600.webp",
+              "breite": 1600,
+              "hoehe": 1112,
+              "sha256": "9e111f4b3384fef9076cb529b9b0507d2473706896764e6c2d46f729fde12a1b"
+            }
+          ]
+        },
+        {
+          "nummer": 3,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/markdowncraft/foto-3-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "175c2136d4ff2a654034a88afdeeebb9428401cac77703e5eea6de11379f3490"
+            },
+            {
+              "datei": "projekte/markdowncraft/foto-3-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "4705c2c84da1d280c5430089cb6e47171a45f347929b380f091bdba09e20ae1b"
+            }
+          ]
+        },
+        {
+          "nummer": 3,
+          "sprache": "en",
+          "groessen": [
+            {
+              "datei": "projekte/markdowncraft/foto-3-en-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "eb6960daae545bd1293efafb0647faffc654ed6809018361b0cbae2dbf5890d2"
+            },
+            {
+              "datei": "projekte/markdowncraft/foto-3-en-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "972f1fa5fb6546270d3db35b68897e56ba51c6b4854c054a474e7a4fad3dd4a4"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/markdowncraft/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "3239e0b92453cafbdc1b4580dd8449e289d36036047d30792be26d6feb03d12c"
+        },
+        {
+          "datei": "projekte/markdowncraft/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "ba25cf05a8bc38fd4466c9e35c8442dae0c72d768eda7dc65582e47a34442320"
+        },
+        {
+          "datei": "projekte/markdowncraft/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "56f96bc15311623fa7f0e5ac773c6de56338d56ab7f8c4ca76154a141eeb0183"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/markdowncraft/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "6afe2bbd2a3fa8feffb245a5ba51fb7185c0d25744e65698807aa5c0ec363eef"
+        },
+        {
+          "datei": "projekte/markdowncraft/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "f334922741c89aeb415e732e688faf6d1d7a881734f8a5599a865cdb13ea9d83"
+        }
+      ]
+    },
+    "nachschlag": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/nachschlag/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "e22e638b260c06463e585c6843b952d0ab7ff0ab17829be4721d2b6bfada93c1"
+            },
+            {
+              "datei": "projekte/nachschlag/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "6ee03aac9fd5b46ebe286c1e41bcaaf6a8a646ef87062aff58941d6611f33088"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/nachschlag/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "93dee771b5cfee4035783a80d0a003ec18285aa1ec4cac9ddde9eadd1b9b87b1"
+            },
+            {
+              "datei": "projekte/nachschlag/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "db5315e3c30731cedd4ec77219c0c6eaa7338607ad8df4a355d84db8e12572d3"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/nachschlag/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "29daee9cdba5ade5e7a9e6d19592d44e600630ce378b66a305c9512dda7e1f11"
+        },
+        {
+          "datei": "projekte/nachschlag/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "8bbdb3f8ec696b70c1a7b2f4c4baa834b65ec585d1327053f9a6fa2e1c5aa52a"
+        },
+        {
+          "datei": "projekte/nachschlag/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "e24a10424eea9a7468b0e2940f59aa595c88e5017a83586f3d23120d081dad0f"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/nachschlag/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "e87e69abdcacaad3bf1de35352df7959cf2eaf8636d07ec6b38c7fbe494133a2"
+        },
+        {
+          "datei": "projekte/nachschlag/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "23150dd9b7ca84b9d00bef4e529bdcb90062a4617db645ed91bb9d09552c06c6"
+        }
+      ]
+    },
+    "pinnwand": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/pinnwand/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "3216ac88f205a658f64903d1718fc65756da4306d649a98e70f78d60bb3bbb8d"
+            },
+            {
+              "datei": "projekte/pinnwand/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "664d22b44cdb6467fbc388f1c3e1d9616bd1af046362cce0cd69c3bcc848e127"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/pinnwand/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "fb2a123772e10b8592e074b55e17d47ce1314d9bdbb01b69ba6f72d8a8c2fda2"
+            },
+            {
+              "datei": "projekte/pinnwand/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "c9e175271c050ebd5f80546b78fc2970a944c1048a5c245f8009f2f7f557969e"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/pinnwand/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "bcc8c9539b851f2cccb63c883e482cc345c1475515c205ab06de6644118959fa"
+        },
+        {
+          "datei": "projekte/pinnwand/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "4c032f0612b139293f54c93dc1502f89024570ec793170658f10dc54ff0364cf"
+        },
+        {
+          "datei": "projekte/pinnwand/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "ea8748e3ac23e06130baf2b8dfdf2fd7093ff11cd2317d4b82660686355e3329"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/pinnwand/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "3adc0609d4f3419abcd2bb6beea571784747c4b368376ba6b081dbd45ce438c6"
+        },
+        {
+          "datei": "projekte/pinnwand/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "f7fb1800aaf7fca7f74037e763313f45fd2d34c72a96ba96d989f4938dc9d8a5"
+        }
+      ]
+    },
+    "puzzta": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/puzzta/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "464cddcd62d2b4da1ef71f76c96b232f6de00c67cc6aedf9493abf578504ed9d"
+            },
+            {
+              "datei": "projekte/puzzta/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "9700fcfdb1974e3110637c2aff63f956da851200e0779c66ff7af3e1753a5b39"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/puzzta/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "48364964f78e2843880a0b9d1aff28f976ef2dfaf964771e59193e86e3f3e6cb"
+            },
+            {
+              "datei": "projekte/puzzta/foto-2-de-1440.webp",
+              "breite": 1440,
+              "hoehe": 900,
+              "sha256": "8b0ccbc569293ca0843f7a3414a9a6480c85a56f0c9cd3ca6b1db8db907ab4da"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/puzzta/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 320,
+          "sha256": "07dc5d5a3c5bb5dacb5a9feeba43727487cd547c01aae41ec5489010ac36536c"
+        },
+        {
+          "datei": "projekte/puzzta/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 853,
+          "sha256": "a9ff577b3145071d86b3169ce25e1570a2e941d41d0c0f698901014b37003eba"
+        },
+        {
+          "datei": "projekte/puzzta/motiv-1536.webp",
+          "breite": 1536,
+          "hoehe": 1024,
+          "sha256": "095a8372285d06db2cbc5cd2529020eb3eeeb5d4f91975fe4904f989c8c879d1"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/puzzta/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "ff3528aab53403657711aa3bf1daf3aecfea20d4f2025e187a2ee7cd58867564"
+        },
+        {
+          "datei": "projekte/puzzta/hoch-576.webp",
+          "breite": 576,
+          "hoehe": 1024,
+          "sha256": "19ec77e2a2cd961c5cfc4eeddff0a85fa8958269b66461bf7463b30fbde8347e"
+        }
+      ]
+    },
+    "radiohub": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/radiohub/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "076b1f407acc46aeca51fd32a461a7d9f0e1161e4b3c341d1fa632dd9b1042c1"
+            },
+            {
+              "datei": "projekte/radiohub/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "cb9547677b3bc1251e6bda40864ad50ec6c7ae03c618af15588dd4f1f11f5b94"
+            }
+          ]
+        },
+        {
+          "nummer": 1,
+          "sprache": "en",
+          "groessen": [
+            {
+              "datei": "projekte/radiohub/foto-1-en-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "daf59ae1b19a7a918dd5443859c85b9124d06c3cf30d777f790e948e9e1a8537"
+            },
+            {
+              "datei": "projekte/radiohub/foto-1-en-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "155cdda4afd9953138e732c7fe82e51d98e59e0fab77be14eef800283daf1e5f"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/radiohub/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "f52ec7fd505bd1804e45f5c568fae4517b02fdbb3df7cfdfb72d47d105e66c26"
+        },
+        {
+          "datei": "projekte/radiohub/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "efe0e05696ac0c372ff7b679ade732166fbf5dc46118a582988744b7b0e8ab6c"
+        },
+        {
+          "datei": "projekte/radiohub/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "014dc67b01ced803b88953790fa42df67e61e91b70f82b5c1dff757ec4bda389"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/radiohub/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "9aebc197e798b584fb09f7daaa9fcf461f240fbabbf29faf4366919399ceb5de"
+        },
+        {
+          "datei": "projekte/radiohub/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "a9ad2354ff658914bc5610103ee0ad89e14af17b5d127379e34f59cd7eabb683"
+        }
+      ]
+    },
+    "scanstation": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/scanstation/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "95df1d1fafe0621599c128129c4782addfe338ff6894e8b96c4e2844ce81b235"
+            },
+            {
+              "datei": "projekte/scanstation/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "e29358d86832dd2f49133389d986ab42ac43c5055dda9bff5ecdda4dbcc28d6e"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/scanstation/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "27287b033bc8a628172f100f05b1a92d330e93959de1742adbe3200bcff9a228"
+        },
+        {
+          "datei": "projekte/scanstation/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "7d10e5bb69ef95085f80c3e767864de7c95f1bf4e7e1c4d8d2a8100f57b78160"
+        },
+        {
+          "datei": "projekte/scanstation/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "6398ce0c9eb272c65f48cd6db47aec1329b3ca2302cb246856d430e29b0d9709"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/scanstation/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "edf16ed794cb6a13f5f54315de4664396749495e729865a6e6b193fee73f8a92"
+        },
+        {
+          "datei": "projekte/scanstation/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "fc67099ecd8ec0774a57cac9958dce797285e06d91d568104938860a0f1ead1e"
+        }
+      ]
+    },
+    "strukturblick": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/strukturblick/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "46086182e0164d4216ee0ca0ad426a79de3503e1e6c584fe65b465bf6a4db6f3"
+            },
+            {
+              "datei": "projekte/strukturblick/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "79406eaa29f3e7b219442398273687407b50b7bb4cc9c9d10686034240855704"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/strukturblick/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "ee03cc4df5cc123b7b7b05a9678d2792eaa2fdf7255ac453f1762eefa9946411"
+            },
+            {
+              "datei": "projekte/strukturblick/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "98baf2fb9eb4892e23c0a4bbf61a13febc75778c80caeeecb08853a1d1a8db85"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/strukturblick/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 320,
+          "sha256": "0085b9037623bfbf0f946f774756ccd8007fae832a5bc06ae7b916bddd418c51"
+        },
+        {
+          "datei": "projekte/strukturblick/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 853,
+          "sha256": "bc490b8727eacd9336bdfc7cbce998259f6aa1225c4e9d6086e46acfba55f044"
+        },
+        {
+          "datei": "projekte/strukturblick/motiv-1536.webp",
+          "breite": 1536,
+          "hoehe": 1024,
+          "sha256": "cb7db0726187a97a15ae1fdc9e2786bd3366847baa59f67413d3d82d6282bc16"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/strukturblick/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "c170c234c76367da095b88406cc3054462970e9968172f204956a3ea078d33c4"
+        },
+        {
+          "datei": "projekte/strukturblick/hoch-576.webp",
+          "breite": 576,
+          "hoehe": 1024,
+          "sha256": "27293e8b660c8efa8b81299a06b7ab044e7b132d8f54590db3aef955cfd31996"
+        }
+      ]
+    },
+    "tubevault": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/tubevault/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "ce9fbf8d9c1d00aeac579e2bc230c2a5fd11dc311ddec9cba05c7aa2822475a4"
+            },
+            {
+              "datei": "projekte/tubevault/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "f948be58bf0d716872a5733ac705dab13fbf6362140b03763eb71562bc99e2ce"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/tubevault/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "a55fb5f6e5ce83350a04d895c649c5c4c3e2bb7600a34c17b28e69bd47af7047"
+            },
+            {
+              "datei": "projekte/tubevault/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "c7049e883332b9a86c64059db34315640ae412b18a596b4cd6610b245184b5cb"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/tubevault/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "8d53e30bcbc573ce0480989ce101cec5d8c3908c10227e726f2c3febfe113676"
+        },
+        {
+          "datei": "projekte/tubevault/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "88242188b09e99464467d5bdfa7f1b5eea5510167c64509f47f5c88959f61dad"
+        },
+        {
+          "datei": "projekte/tubevault/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "621a7b2bee122c592de192aec9a1adf6d00d76f731304c4b912cde42b8570645"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/tubevault/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "62bd0c4348ecd499889251eacf656d56c8ca5c06ce5b03e9cc09e11b3baf3238"
+        },
+        {
+          "datei": "projekte/tubevault/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "62286b3945e873f2dc156e57ba4c3c7364cb79c30d86ca8f80247c7dcce01e6d"
+        }
+      ]
+    }
   },
-  "countdown": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "countdown/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "574c7cd6643d896e8f918be85ef520c5d82a54844bce45e39b1689d16da00090"
-          },
-          {
-            "datei": "countdown/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "5203c22b7267331c23fe0ac52b1901ff0cc12539532ef8ae19bda1813b5ce45d"
-          }
-        ]
-      },
-      {
-        "nummer": 1,
-        "sprache": "en",
-        "groessen": [
-          {
-            "datei": "countdown/foto-1-en-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "5e4ca69ad86d6de346da4370c62ebdea42ad41296f71e1a730f63174e43ef655"
-          },
-          {
-            "datei": "countdown/foto-1-en-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "729c2b73c14b540eea4b024a8af949e3b3d16d60230a9398d5b43737134f5aad"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "countdown/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "09026a20d708a9223e3c66dfa9abcd32f612a11305b92fa89fc771581f91854a"
-          },
-          {
-            "datei": "countdown/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "089394903e920e1593dd3044d5522f3651df1065c43b6053a1832e0483287a58"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "en",
-        "groessen": [
-          {
-            "datei": "countdown/foto-2-en-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "f339c6d7eb3bedc72040ed38760821c2b2709d21e6b8108a527ec5a08e5f2da0"
-          },
-          {
-            "datei": "countdown/foto-2-en-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "a3d2ae1db7f4fba102d441a496765e5cf0994e00fb41cce4a5f0ac6fa94d1b9e"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "countdown/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 320,
-        "sha256": "d04db4abca2c44e07f51f18dd3bb4f2467ea062c52ff8c5d6bdbab1c875955e8"
-      },
-      {
-        "datei": "countdown/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 853,
-        "sha256": "6839dec6b3e653d3a12e0975d72065477fae7860be4b030ee8986fcbf943708e"
-      },
-      {
-        "datei": "countdown/motiv-1536.webp",
-        "breite": 1536,
-        "hoehe": 1024,
-        "sha256": "4fa7b95b7c518e60e578a2f3b9a6e671fd42eeaced23b571f5a82f27412f9827"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "countdown/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "dbc58bf326161bdb186d302702baa3272ce717786a84858d6e7e10f6b8dfc341"
-      },
-      {
-        "datei": "countdown/hoch-576.webp",
-        "breite": 576,
-        "hoehe": 1024,
-        "sha256": "d4c5cf0d694c7357f40c6e94a53e67829932807c2a966f732c03760c6698f3c4"
-      }
-    ]
+  "szenen": {
+    "horizont": {
+      "motiv": [
+        {
+          "datei": "szenen/horizont/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "26795d51720ad981eb78d4991afb9eca82852ff5bc7d028fff547063a6b59964"
+        },
+        {
+          "datei": "szenen/horizont/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "2df9f941dadfbfce648e43ff45a424e9876f90f704cbfd69307c469c703f7e35"
+        },
+        {
+          "datei": "szenen/horizont/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "3387f025e70c65e8dd3efe2c5c4b5f8d9244569d4282d63589c16de476c21b87"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "szenen/horizont/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "76245fa3684b26b0cc88aa27a2b6e6f90a54cabedb0c95fc799d7da44cd2e958"
+        },
+        {
+          "datei": "szenen/horizont/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "a9448bbb33ff722582fbe97de522b40937a82fa60dd24dc9c5a073d86183ce74"
+        }
+      ]
+    }
   },
-  "designkatalog": {
-    "fotos": [
+  "buecher": {
+    "api-dokumentation": [
       {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "designkatalog/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "3164009cea9afe38a74317d7324e5b52ab545ed338f216520b0858040b78992f"
-          },
-          {
-            "datei": "designkatalog/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "92773da830433362bba590cf09ca5d2723cd7241c11bc0a19dee9f3b1c0c836c"
-          }
-        ]
+        "datei": "buecher/api-dokumentation-240.webp",
+        "breite": 240,
+        "hoehe": 340,
+        "sha256": "4902e66429207ef423e530f9fbe32184e8739d6d4fb4b524ffd83bac21d23d32"
+      },
+      {
+        "datei": "buecher/api-dokumentation-640.webp",
+        "breite": 640,
+        "hoehe": 906,
+        "sha256": "f1d664622a4c00b055b1f870d51070f92ec102da8aa6635e3719b63ab8f8c64f"
       }
     ],
-    "motiv": [
+    "discord": [
       {
-        "datei": "designkatalog/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "c4fc25fa93d2be78ab4471d4a7eb3d44de148c21c2a3b7aef5a5d803e89adb2f"
+        "datei": "buecher/discord-240.webp",
+        "breite": 240,
+        "hoehe": 339,
+        "sha256": "41c4df195f3fdbb47986c329c0d540053240a00eda17d1402b6c09309c00a094"
       },
       {
-        "datei": "designkatalog/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "f0f6f8f9a851d7c2010dfc0fa581bedd2bc974dac2441764091d62075c09ed70"
-      },
-      {
-        "datei": "designkatalog/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "46be145eb6504f7acabe8bfa07e979f8aebb4764374d38b12bc3937f81dd593e"
+        "datei": "buecher/discord-640.webp",
+        "breite": 640,
+        "hoehe": 905,
+        "sha256": "bd6d2a29b67bb7057890becbc4c27e8d6a442a88e85203719aa969a9dd5b31ab"
       }
     ],
-    "hoch": [
+    "grundstein": [
       {
-        "datei": "designkatalog/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "0fc5fbfc74a82e8f708ce713c48eda62424c10c30d5f9f87b927f7f4acb5a901"
+        "datei": "buecher/grundstein-240.webp",
+        "breite": 240,
+        "hoehe": 339,
+        "sha256": "03b8ec1dd1f829e91eb64b763fef6ba2fab3e89d0bbd4309dd60a133db83b014"
       },
       {
-        "datei": "designkatalog/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "fd61f10153d54d9fef0deaabe71ae523f38c4015c48fcfe61b3ac6c46daa819f"
-      }
-    ]
-  },
-  "favmanager": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "favmanager/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "4afe0a83160c42b554fa29bceb73b2b1722bd286b27f5a743c21078387545851"
-          },
-          {
-            "datei": "favmanager/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "965af63aabe9a9851fab6afdfe40f956de31552d0122857ac1a6cb2daf9b6db0"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "favmanager/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "35edea63b546f1c4bf8dd7ff679beba94a9d2502be5dfae2750207d183b31117"
-          },
-          {
-            "datei": "favmanager/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "aaf095f56c19584474eae0216058d965c214e2fcb5ebea3b633cd8eb0fc5ef20"
-          }
-        ]
+        "datei": "buecher/grundstein-640.webp",
+        "breite": 640,
+        "hoehe": 905,
+        "sha256": "c0ee225286d10d72da53c83e391ccd59fe2c3960bc55bcd0199a9aabd97922dd"
       }
     ],
-    "motiv": [
+    "hexagonal": [
       {
-        "datei": "favmanager/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 320,
-        "sha256": "614775abab0b1f012be6446e934dd3ff605ece7b1c57ef7102c6d3645aa5ad40"
+        "datei": "buecher/hexagonal-240.webp",
+        "breite": 240,
+        "hoehe": 340,
+        "sha256": "2e41002377bde65719828f230b9544b377e8af88639091baa9ac85785692b400"
       },
       {
-        "datei": "favmanager/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 853,
-        "sha256": "3bbb71f08be170a74e2525b327070e46cde45b9e2e452fb69a11518b95a4049a"
-      },
-      {
-        "datei": "favmanager/motiv-1536.webp",
-        "breite": 1536,
-        "hoehe": 1024,
-        "sha256": "e47147e1c63426621e19d80a4f944668a679fb624cc665ab164d85a2f54116b9"
+        "datei": "buecher/hexagonal-640.webp",
+        "breite": 640,
+        "hoehe": 906,
+        "sha256": "08201ffbb3b2a712e058bdb71691580cb17530224f837bc4b11de90e06097d78"
       }
     ],
-    "hoch": [
+    "ki-modelle-lokal": [
       {
-        "datei": "favmanager/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "9f0d70dfd1d9df3e9168318280dfb18c039f6d97db589d5efc03c8647290d306"
+        "datei": "buecher/ki-modelle-lokal-240.webp",
+        "breite": 240,
+        "hoehe": 339,
+        "sha256": "f5247d060bfa75fe0d91b3321b4cb3016562a00ffb82a887c0d96df125dc668f"
       },
       {
-        "datei": "favmanager/hoch-576.webp",
-        "breite": 576,
-        "hoehe": 1024,
-        "sha256": "e75db127b9e89d50d50f4120a6f8d840a2ce95ad259387be5f6ef7a5525c50c2"
-      }
-    ]
-  },
-  "hifi-regler": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "hifi-regler/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "5973e2af019aa4d4ddf6acd0610d8a0a0d97d5d175993f699f39ff645b08a88e"
-          },
-          {
-            "datei": "hifi-regler/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "47e9577b29a17b54f97982716bae021f574932d05a22c24bb007d64b4aa10e69"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "hifi-regler/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "52fcea7ece1be3ff13eba04a678848f05b3eb03c131815f0301c68380e8d8944"
-          },
-          {
-            "datei": "hifi-regler/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "b3f5f7a92e0f54503f18544e8fcf301083f23cb0d29b5f92e4f0769a6d14ba7e"
-          }
-        ]
+        "datei": "buecher/ki-modelle-lokal-640.webp",
+        "breite": 640,
+        "hoehe": 905,
+        "sha256": "7ae8cf915129bc17f88c2d57784c61aec2c2776934a804f8ba38020e16448a0a"
       }
     ],
-    "motiv": [
+    "llms-in-der-praxis": [
       {
-        "datei": "hifi-regler/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 320,
-        "sha256": "d094a982b702b5b5960ca312c398c46dcf83cec014070ac579f3387dec4f0673"
+        "datei": "buecher/llms-in-der-praxis-240.webp",
+        "breite": 240,
+        "hoehe": 340,
+        "sha256": "1f9c189388c39de05f5b015288c8574e4c2deb8979a0c9d303de58742f1a9c71"
       },
       {
-        "datei": "hifi-regler/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 853,
-        "sha256": "57888159c0d4d3b300b0b58f4b4df8ba5159320540cd4da2266b22fca1b7fe80"
-      },
-      {
-        "datei": "hifi-regler/motiv-1536.webp",
-        "breite": 1536,
-        "hoehe": 1024,
-        "sha256": "3c8018963dc16f2413389e91dcea8b35610a39e960f47860365e9f7f24eee1ba"
+        "datei": "buecher/llms-in-der-praxis-640.webp",
+        "breite": 640,
+        "hoehe": 906,
+        "sha256": "55c6826881392598588420adea3ff426bc7c467ab7f62174ea08d8ec345f2b0e"
       }
     ],
-    "hoch": [
+    "technologie-kompendium": [
       {
-        "datei": "hifi-regler/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "1102ddf6e5e6dcda23dd92c97df01e09b7293c023cc2dffe1e0f0ff473a6006b"
+        "datei": "buecher/technologie-kompendium-240.webp",
+        "breite": 240,
+        "hoehe": 340,
+        "sha256": "39b502f37df9908aede22c10cf43078ca615b401db60467d15aa98ffbbc23632"
       },
       {
-        "datei": "hifi-regler/hoch-576.webp",
-        "breite": 576,
-        "hoehe": 1024,
-        "sha256": "feda719095a9cdc6dc3325a4b4e80b7bad249f3e07fae372d80e31e749ffd79e"
-      }
-    ]
-  },
-  "kellerwolke": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "kellerwolke/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "988f9af0b37a8c3c5267ea7d0b0f876eafae4e05fcea1385f1c8bfee1a12aac3"
-          },
-          {
-            "datei": "kellerwolke/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "cdde7704b8b9e6fbc340b3f030940975af79bbc526dcc529ca67d592f3af7b3f"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "kellerwolke/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "4975cdd771b395e17cba1537d34b73b7a9fe9233244ed0f2a8eef62d0d1d4257"
-          },
-          {
-            "datei": "kellerwolke/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "efa90b2f2acb4b80a9e7af186d145197c3e00e74314288496d48eb56c1b151fa"
-          }
-        ]
+        "datei": "buecher/technologie-kompendium-640.webp",
+        "breite": 640,
+        "hoehe": 906,
+        "sha256": "bda544e8593130783b93db5764f50659559a77df1adacec674c66193c403815e"
       }
     ],
-    "motiv": [
+    "voyager-1": [
       {
-        "datei": "kellerwolke/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "84d41590dcf6ef7f4ec427921c5b4ba8c09df4b0b14dd5e36bca8dc195de1fe0"
+        "datei": "buecher/voyager-1-240.webp",
+        "breite": 240,
+        "hoehe": 341,
+        "sha256": "4151676f4a8ff3ede547eb23d23776302431fea50be51ca11d2661cb5ecb5685"
       },
       {
-        "datei": "kellerwolke/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "fa6a0899efbc4d79063125df225a6667d3eacc19b51215e84cf03b01df005556"
-      },
-      {
-        "datei": "kellerwolke/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "e431fef8399b8cac7d6ef986a108f0d2ef99df7508fc52ebde7b90d59b7bf587"
+        "datei": "buecher/voyager-1-640.webp",
+        "breite": 640,
+        "hoehe": 909,
+        "sha256": "05bd8e8157ec42dbaac9e18b72f6cfcf50271d7542460a6b8378fed1ed0737b9"
       }
     ],
-    "hoch": [
+    "warum-schweigt-das-all": [
       {
-        "datei": "kellerwolke/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "04eb9252b0afcbcb60bf1931187ef05fc17f2cfff12784417c5b04f6ba8bcea6"
+        "datei": "buecher/warum-schweigt-das-all-240.webp",
+        "breite": 240,
+        "hoehe": 339,
+        "sha256": "300438a19a8d2997e858aa04c80deb8e7954f81f783f5ae2ba4c302f7c3cbe48"
       },
       {
-        "datei": "kellerwolke/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "cf7bb16a9844c05402dfb36abaaa3ff82a031e88ae466802e9eaf1956661de40"
-      }
-    ]
-  },
-  "markdowncraft": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "markdowncraft/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 556,
-            "sha256": "36e4cd638f3e392e779856222dcd198e2fba035a385b72626d96ebe80886dce4"
-          },
-          {
-            "datei": "markdowncraft/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1112,
-            "sha256": "93595d4d676f3a77e19f94a11f3aa85e47e014a4c4d22bb35d053bdd9264b45b"
-          }
-        ]
-      },
-      {
-        "nummer": 1,
-        "sprache": "en",
-        "groessen": [
-          {
-            "datei": "markdowncraft/foto-1-en-800.webp",
-            "breite": 800,
-            "hoehe": 556,
-            "sha256": "2a1bace1040e3663cfa3ba70f1b5f2170f26b12a22de55dd216a01091bf98e05"
-          },
-          {
-            "datei": "markdowncraft/foto-1-en-1600.webp",
-            "breite": 1600,
-            "hoehe": 1112,
-            "sha256": "faef39b993bfdee247a4ecba33271ba7c0a42155715684951eec338a9cd433a7"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "markdowncraft/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 556,
-            "sha256": "abad506418b14aca05034c9027ca0776aeddebb4531f80c4a09fdd64d25e94e2"
-          },
-          {
-            "datei": "markdowncraft/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1112,
-            "sha256": "5e0eb708efa047255f728480d55d5b9fa046a7f7d2a88bd2d9373f54d97b4a8c"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "en",
-        "groessen": [
-          {
-            "datei": "markdowncraft/foto-2-en-800.webp",
-            "breite": 800,
-            "hoehe": 556,
-            "sha256": "dae2d48206057415ea359983dba3d17e24f58a919a791c2a207f505d1de71e97"
-          },
-          {
-            "datei": "markdowncraft/foto-2-en-1600.webp",
-            "breite": 1600,
-            "hoehe": 1112,
-            "sha256": "9e111f4b3384fef9076cb529b9b0507d2473706896764e6c2d46f729fde12a1b"
-          }
-        ]
-      },
-      {
-        "nummer": 3,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "markdowncraft/foto-3-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "175c2136d4ff2a654034a88afdeeebb9428401cac77703e5eea6de11379f3490"
-          },
-          {
-            "datei": "markdowncraft/foto-3-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "4705c2c84da1d280c5430089cb6e47171a45f347929b380f091bdba09e20ae1b"
-          }
-        ]
-      },
-      {
-        "nummer": 3,
-        "sprache": "en",
-        "groessen": [
-          {
-            "datei": "markdowncraft/foto-3-en-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "eb6960daae545bd1293efafb0647faffc654ed6809018361b0cbae2dbf5890d2"
-          },
-          {
-            "datei": "markdowncraft/foto-3-en-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "972f1fa5fb6546270d3db35b68897e56ba51c6b4854c054a474e7a4fad3dd4a4"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "markdowncraft/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "3239e0b92453cafbdc1b4580dd8449e289d36036047d30792be26d6feb03d12c"
-      },
-      {
-        "datei": "markdowncraft/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "ba25cf05a8bc38fd4466c9e35c8442dae0c72d768eda7dc65582e47a34442320"
-      },
-      {
-        "datei": "markdowncraft/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "56f96bc15311623fa7f0e5ac773c6de56338d56ab7f8c4ca76154a141eeb0183"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "markdowncraft/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "6afe2bbd2a3fa8feffb245a5ba51fb7185c0d25744e65698807aa5c0ec363eef"
-      },
-      {
-        "datei": "markdowncraft/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "f334922741c89aeb415e732e688faf6d1d7a881734f8a5599a865cdb13ea9d83"
-      }
-    ]
-  },
-  "nachschlag": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "nachschlag/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "e22e638b260c06463e585c6843b952d0ab7ff0ab17829be4721d2b6bfada93c1"
-          },
-          {
-            "datei": "nachschlag/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "6ee03aac9fd5b46ebe286c1e41bcaaf6a8a646ef87062aff58941d6611f33088"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "nachschlag/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "93dee771b5cfee4035783a80d0a003ec18285aa1ec4cac9ddde9eadd1b9b87b1"
-          },
-          {
-            "datei": "nachschlag/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "db5315e3c30731cedd4ec77219c0c6eaa7338607ad8df4a355d84db8e12572d3"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "nachschlag/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "29daee9cdba5ade5e7a9e6d19592d44e600630ce378b66a305c9512dda7e1f11"
-      },
-      {
-        "datei": "nachschlag/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "8bbdb3f8ec696b70c1a7b2f4c4baa834b65ec585d1327053f9a6fa2e1c5aa52a"
-      },
-      {
-        "datei": "nachschlag/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "e24a10424eea9a7468b0e2940f59aa595c88e5017a83586f3d23120d081dad0f"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "nachschlag/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "e87e69abdcacaad3bf1de35352df7959cf2eaf8636d07ec6b38c7fbe494133a2"
-      },
-      {
-        "datei": "nachschlag/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "23150dd9b7ca84b9d00bef4e529bdcb90062a4617db645ed91bb9d09552c06c6"
-      }
-    ]
-  },
-  "pinnwand": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "pinnwand/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "3216ac88f205a658f64903d1718fc65756da4306d649a98e70f78d60bb3bbb8d"
-          },
-          {
-            "datei": "pinnwand/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "664d22b44cdb6467fbc388f1c3e1d9616bd1af046362cce0cd69c3bcc848e127"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "pinnwand/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "fb2a123772e10b8592e074b55e17d47ce1314d9bdbb01b69ba6f72d8a8c2fda2"
-          },
-          {
-            "datei": "pinnwand/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "c9e175271c050ebd5f80546b78fc2970a944c1048a5c245f8009f2f7f557969e"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "pinnwand/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "bcc8c9539b851f2cccb63c883e482cc345c1475515c205ab06de6644118959fa"
-      },
-      {
-        "datei": "pinnwand/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "4c032f0612b139293f54c93dc1502f89024570ec793170658f10dc54ff0364cf"
-      },
-      {
-        "datei": "pinnwand/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "ea8748e3ac23e06130baf2b8dfdf2fd7093ff11cd2317d4b82660686355e3329"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "pinnwand/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "3adc0609d4f3419abcd2bb6beea571784747c4b368376ba6b081dbd45ce438c6"
-      },
-      {
-        "datei": "pinnwand/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "f7fb1800aaf7fca7f74037e763313f45fd2d34c72a96ba96d989f4938dc9d8a5"
-      }
-    ]
-  },
-  "puzzta": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "puzzta/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "464cddcd62d2b4da1ef71f76c96b232f6de00c67cc6aedf9493abf578504ed9d"
-          },
-          {
-            "datei": "puzzta/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "9700fcfdb1974e3110637c2aff63f956da851200e0779c66ff7af3e1753a5b39"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "puzzta/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "48364964f78e2843880a0b9d1aff28f976ef2dfaf964771e59193e86e3f3e6cb"
-          },
-          {
-            "datei": "puzzta/foto-2-de-1440.webp",
-            "breite": 1440,
-            "hoehe": 900,
-            "sha256": "8b0ccbc569293ca0843f7a3414a9a6480c85a56f0c9cd3ca6b1db8db907ab4da"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "puzzta/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 320,
-        "sha256": "07dc5d5a3c5bb5dacb5a9feeba43727487cd547c01aae41ec5489010ac36536c"
-      },
-      {
-        "datei": "puzzta/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 853,
-        "sha256": "a9ff577b3145071d86b3169ce25e1570a2e941d41d0c0f698901014b37003eba"
-      },
-      {
-        "datei": "puzzta/motiv-1536.webp",
-        "breite": 1536,
-        "hoehe": 1024,
-        "sha256": "095a8372285d06db2cbc5cd2529020eb3eeeb5d4f91975fe4904f989c8c879d1"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "puzzta/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "ff3528aab53403657711aa3bf1daf3aecfea20d4f2025e187a2ee7cd58867564"
-      },
-      {
-        "datei": "puzzta/hoch-576.webp",
-        "breite": 576,
-        "hoehe": 1024,
-        "sha256": "19ec77e2a2cd961c5cfc4eeddff0a85fa8958269b66461bf7463b30fbde8347e"
-      }
-    ]
-  },
-  "radiohub": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "radiohub/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "076b1f407acc46aeca51fd32a461a7d9f0e1161e4b3c341d1fa632dd9b1042c1"
-          },
-          {
-            "datei": "radiohub/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "cb9547677b3bc1251e6bda40864ad50ec6c7ae03c618af15588dd4f1f11f5b94"
-          }
-        ]
-      },
-      {
-        "nummer": 1,
-        "sprache": "en",
-        "groessen": [
-          {
-            "datei": "radiohub/foto-1-en-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "daf59ae1b19a7a918dd5443859c85b9124d06c3cf30d777f790e948e9e1a8537"
-          },
-          {
-            "datei": "radiohub/foto-1-en-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "155cdda4afd9953138e732c7fe82e51d98e59e0fab77be14eef800283daf1e5f"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "radiohub/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "f52ec7fd505bd1804e45f5c568fae4517b02fdbb3df7cfdfb72d47d105e66c26"
-      },
-      {
-        "datei": "radiohub/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "efe0e05696ac0c372ff7b679ade732166fbf5dc46118a582988744b7b0e8ab6c"
-      },
-      {
-        "datei": "radiohub/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "014dc67b01ced803b88953790fa42df67e61e91b70f82b5c1dff757ec4bda389"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "radiohub/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "9aebc197e798b584fb09f7daaa9fcf461f240fbabbf29faf4366919399ceb5de"
-      },
-      {
-        "datei": "radiohub/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "a9ad2354ff658914bc5610103ee0ad89e14af17b5d127379e34f59cd7eabb683"
-      }
-    ]
-  },
-  "scanstation": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "scanstation/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "95df1d1fafe0621599c128129c4782addfe338ff6894e8b96c4e2844ce81b235"
-          },
-          {
-            "datei": "scanstation/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "e29358d86832dd2f49133389d986ab42ac43c5055dda9bff5ecdda4dbcc28d6e"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "scanstation/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "27287b033bc8a628172f100f05b1a92d330e93959de1742adbe3200bcff9a228"
-      },
-      {
-        "datei": "scanstation/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "7d10e5bb69ef95085f80c3e767864de7c95f1bf4e7e1c4d8d2a8100f57b78160"
-      },
-      {
-        "datei": "scanstation/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "6398ce0c9eb272c65f48cd6db47aec1329b3ca2302cb246856d430e29b0d9709"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "scanstation/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "edf16ed794cb6a13f5f54315de4664396749495e729865a6e6b193fee73f8a92"
-      },
-      {
-        "datei": "scanstation/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "fc67099ecd8ec0774a57cac9958dce797285e06d91d568104938860a0f1ead1e"
-      }
-    ]
-  },
-  "strukturblick": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "strukturblick/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "46086182e0164d4216ee0ca0ad426a79de3503e1e6c584fe65b465bf6a4db6f3"
-          },
-          {
-            "datei": "strukturblick/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "79406eaa29f3e7b219442398273687407b50b7bb4cc9c9d10686034240855704"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "strukturblick/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "ee03cc4df5cc123b7b7b05a9678d2792eaa2fdf7255ac453f1762eefa9946411"
-          },
-          {
-            "datei": "strukturblick/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "98baf2fb9eb4892e23c0a4bbf61a13febc75778c80caeeecb08853a1d1a8db85"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "strukturblick/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 320,
-        "sha256": "0085b9037623bfbf0f946f774756ccd8007fae832a5bc06ae7b916bddd418c51"
-      },
-      {
-        "datei": "strukturblick/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 853,
-        "sha256": "bc490b8727eacd9336bdfc7cbce998259f6aa1225c4e9d6086e46acfba55f044"
-      },
-      {
-        "datei": "strukturblick/motiv-1536.webp",
-        "breite": 1536,
-        "hoehe": 1024,
-        "sha256": "cb7db0726187a97a15ae1fdc9e2786bd3366847baa59f67413d3d82d6282bc16"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "strukturblick/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "c170c234c76367da095b88406cc3054462970e9968172f204956a3ea078d33c4"
-      },
-      {
-        "datei": "strukturblick/hoch-576.webp",
-        "breite": 576,
-        "hoehe": 1024,
-        "sha256": "27293e8b660c8efa8b81299a06b7ab044e7b132d8f54590db3aef955cfd31996"
-      }
-    ]
-  },
-  "tubevault": {
-    "fotos": [
-      {
-        "nummer": 1,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "tubevault/foto-1-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "ce9fbf8d9c1d00aeac579e2bc230c2a5fd11dc311ddec9cba05c7aa2822475a4"
-          },
-          {
-            "datei": "tubevault/foto-1-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "f948be58bf0d716872a5733ac705dab13fbf6362140b03763eb71562bc99e2ce"
-          }
-        ]
-      },
-      {
-        "nummer": 2,
-        "sprache": "de",
-        "groessen": [
-          {
-            "datei": "tubevault/foto-2-de-800.webp",
-            "breite": 800,
-            "hoehe": 500,
-            "sha256": "a55fb5f6e5ce83350a04d895c649c5c4c3e2bb7600a34c17b28e69bd47af7047"
-          },
-          {
-            "datei": "tubevault/foto-2-de-1600.webp",
-            "breite": 1600,
-            "hoehe": 1000,
-            "sha256": "c7049e883332b9a86c64059db34315640ae412b18a596b4cd6610b245184b5cb"
-          }
-        ]
-      }
-    ],
-    "motiv": [
-      {
-        "datei": "tubevault/motiv-480.webp",
-        "breite": 480,
-        "hoehe": 272,
-        "sha256": "8d53e30bcbc573ce0480989ce101cec5d8c3908c10227e726f2c3febfe113676"
-      },
-      {
-        "datei": "tubevault/motiv-1280.webp",
-        "breite": 1280,
-        "hoehe": 725,
-        "sha256": "88242188b09e99464467d5bdfa7f1b5eea5510167c64509f47f5c88959f61dad"
-      },
-      {
-        "datei": "tubevault/motiv-1920.webp",
-        "breite": 1920,
-        "hoehe": 1088,
-        "sha256": "621a7b2bee122c592de192aec9a1adf6d00d76f731304c4b912cde42b8570645"
-      }
-    ],
-    "hoch": [
-      {
-        "datei": "tubevault/hoch-360.webp",
-        "breite": 360,
-        "hoehe": 640,
-        "sha256": "62bd0c4348ecd499889251eacf656d56c8ca5c06ce5b03e9cc09e11b3baf3238"
-      },
-      {
-        "datei": "tubevault/hoch-612.webp",
-        "breite": 612,
-        "hoehe": 1088,
-        "sha256": "62286b3945e873f2dc156e57ba4c3c7364cb79c30d86ca8f80247c7dcce01e6d"
+        "datei": "buecher/warum-schweigt-das-all-640.webp",
+        "breite": 640,
+        "hoehe": 905,
+        "sha256": "a7f042991e2863552184c435549080e98d7f6a4bd9b128fc8203515ef0f3c40a"
       }
     ]
   }

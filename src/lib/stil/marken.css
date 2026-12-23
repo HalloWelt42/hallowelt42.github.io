@@ -13,6 +13,16 @@
   --rundung: 6px;
   --rundung-klein: 5px;
 
+  /* Seite: Rand links und rechts, größte Breite des Inhalts */
+  --rand: clamp(1rem, 4vw, 4rem);
+  --breite: 120rem;
+
+  /* Schleier über der Szene, damit Schrift auch neben dem Glas lesbar bleibt */
+  --schleier-schau: linear-gradient(90deg, rgba(5, 8, 10, 0.55), rgba(5, 8, 10, 0.05) 50%, rgba(5, 8, 10, 0.1)), linear-gradient(rgba(5, 8, 10, 0.45), transparent 22%, transparent 60%, rgba(5, 8, 10, 0.85));
+  --schleier-schau-hoch: linear-gradient(rgba(5, 8, 10, 0.6), transparent 22%, transparent 38%, rgba(5, 8, 10, 0.45) 52%, rgba(5, 8, 10, 0.75));
+  --schleier-lesen: linear-gradient(rgba(5, 8, 10, 0.5), rgba(5, 8, 10, 0.38) 40%, rgba(5, 8, 10, 0.6));
+  --fussleiste: #14181b;
+
   --glas-ton: linear-gradient(rgba(30, 42, 48, 0.62), rgba(8, 14, 17, 0.8));
   --glas-ton-dicht: linear-gradient(rgba(30, 42, 48, 0.88), rgba(8, 14, 17, 0.94));
   --glas-glanz: linear-gradient(115deg, rgba(255, 255, 255, 0.13), transparent 26%, transparent 62%, rgba(255, 255, 255, 0.05) 78%, transparent 90%);
@@ -36,6 +46,8 @@
 
   --schirm-rahmen: 0 0 0 1px #000, 0 0 0 6px #191b1e, 0 0 0 7px rgba(255, 255, 255, 0.1), 0 18px 34px -10px rgba(0, 0, 0, 0.85);
   --schirm-rahmen-schmal: 0 0 0 1px #000, 0 1px 0 1px rgba(255, 255, 255, 0.08);
+  --buch-ruecken: inset 1px 0 0 rgba(255, 255, 255, 0.18), inset 7px 0 6px -4px rgba(0, 0, 0, 0.45);
+  --buch-schatten: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 16px 26px -10px rgba(0, 0, 0, 0.85);
   --schirm-glanz: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 32%, transparent 32.4%);
 
   /* Umlaufender Glanz der Tasten: ein weißes Licht mit Schweif */

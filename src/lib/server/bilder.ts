@@ -16,5 +16,12 @@ const dateien = new Map<string, Vorhanden>(
   }),
 );
 
-/** Bilder je großem Projekt, geprüft gegen die Freigabeliste. */
-export const bilder = bilderLesen(freigabe, angaben, dateien, sammlung.grosse.map((p) => p.kennung));
+/** Kennungen der Hintergründe, die zu keinem Projekt gehören. */
+const SZENEN = ["horizont"];
+
+/** Alle Bilder der Seite, geprüft gegen die Freigabeliste. */
+export const bilder = bilderLesen(freigabe, angaben, dateien, {
+  projekte: sammlung.grosse.map((p) => p.kennung),
+  szenen: SZENEN,
+  buecher: sammlung.buecher.map((b) => b.kennung),
+});

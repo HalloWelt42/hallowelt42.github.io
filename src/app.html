@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="de">
+<html lang="%sprache%">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0d10" />
+    <script>
+      // Vor dem ersten Bild: Wer noch keine Sprache gewählt hat und den Browser nicht auf Deutsch nutzt, landet auf der
+      // englischen Fassung derselben Seite. Suchmaschinen bleiben, wo sie sind.
+      (() => {
+        if (/^\/en(\/|$)/.test(location.pathname) || /bot|crawl|spider/i.test(navigator.userAgent)) return;
+        let wahl = null;
+        try { wahl = localStorage.getItem("hw42.sprache"); } catch {}
+        if ((wahl ?? (/^de\b/i.test(navigator.language) ? "de" : "en")) === "en") location.replace("/en" + location.pathname + location.search);
+      })();
+    </script>
     %sveltekit.head%
   </head>
   <body>

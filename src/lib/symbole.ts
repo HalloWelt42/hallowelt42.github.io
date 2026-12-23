@@ -1,10 +1,10 @@
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import {
-  faArrowUpRightFromSquare, faBell, faBook, faBookOpen, faBurst, faClock, faClockRotateLeft, faClone, faCode, faCopy,
-  faDisplay, faDownload, faFolderOpen, faGrip, faHandPointer, faHeadphones, faImages, faLanguage, faLayerGroup,
+  faArrowUpRightFromSquare, faBell, faBook, faBookOpen, faBurst, faCheck, faChevronLeft, faChevronRight, faCircleInfo, faClock, faClockRotateLeft, faClone, faCode, faCopy,
+  faDisplay, faDownload, faEye, faFolderOpen, faGrip, faHandPointer, faHeadphones, faImages, faLanguage, faLayerGroup,
   faLink, faMagnifyingGlass, faMedal, faMicrochip, faMobileScreen, faNoteSticky, faPenNib, faPlane, faPlay, faPlug,
-  faPuzzlePiece, faRotateLeft, faRss, faShareNodes, faShieldHalved, faSliders, faStar, faTag,
+  faPuzzlePiece, faRotateLeft, faRss, faScrewdriverWrench, faShareNodes, faShieldHalved, faSliders, faStar, faTag,
   faUpRightAndDownLeftFromCenter, faVolumeHigh, faVolumeXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -14,6 +14,7 @@ export const SYMBOLE = {
   abspielen: faPlay,
   abzeichen: faMedal,
   alle: faGrip,
+  auge: faEye,
   bilder: faImages,
   buch: faBook,
   code: faCode,
@@ -22,18 +23,22 @@ export const SYMBOLE = {
   feuerwerk: faBurst,
   github: faGithub,
   groesse: faUpRightAndDownLeftFromCenter,
+  haken: faCheck,
   hand: faHandPointer,
   hoeren: faHeadphones,
+  info: faCircleInfo,
   karten: faClone,
   ki: faMicrochip,
   kopieren: faCopy,
   laden: faDownload,
   lesen: faBookOpen,
+  links: faChevronLeft,
   material: faLayerGroup,
   notiz: faNoteSticky,
   offline: faPlane,
   ordner: faFolderOpen,
   puzzle: faPuzzlePiece,
+  rechts: faChevronRight,
   regler: faSliders,
   schirm: faDisplay,
   schutz: faShieldHalved,
@@ -50,6 +55,7 @@ export const SYMBOLE = {
   verbinden: faLink,
   verlauf: faClockRotateLeft,
   wecker: faBell,
+  werkzeug: faScrewdriverWrench,
   zurueck: faRotateLeft,
 } as const satisfies Record<string, IconDefinition>;
 

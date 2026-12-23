@@ -1,7 +1,7 @@
+import { gemerkt, merken } from "../speicher";
 import { klaengeErzeugen, type Klangname } from "./erzeugen";
 
-/** Vorsilbe hw42, weil sich alle Seiten des Kontos denselben Browserspeicher teilen. */
-const SCHLUESSEL = "hw42.ton";
+const WAHL = "ton";
 const LAUTSTAERKE = 0.5;
 
 /** Ton der Tasten: an, bis jemand ihn abschaltet. Hörbar wird er erst nach dem ersten Klick, das verlangt der Browser. */
@@ -13,7 +13,7 @@ class Klang {
 
   /** Einmal beim Start der Seite: Wahl lesen, Klänge vorrechnen, auf die erste Bedienung warten. */
   async vorbereiten(): Promise<void> {
-    this.an = lesen() !== "aus";
+    this.an = gemerkt(WAHL) !== "aus";
     const wecken = () => this.#wecken();
     addEventListener("pointerdown", wecken, { capture: true });
     addEventListener("keydown", wecken, { capture: true });
@@ -26,7 +26,7 @@ class Klang {
 
   umschalten(): void {
     this.an = !this.an;
-    merken(this.an ? "an" : "aus");
+    merken(WAHL, this.an ? "an" : "aus");
   }
 
   spielen(name: Klangname): void {
@@ -50,20 +50,3 @@ class Klang {
 }
 
 export const klang = new Klang();
-
-// Im privaten Fenster kann der Speicher gesperrt sein; dann gilt die Wahl nur bis zum Schließen
-function lesen(): string | null {
-  try {
-    return localStorage.getItem(SCHLUESSEL);
-  } catch {
-    return null;
-  }
-}
-
-function merken(wert: string): void {
-  try {
-    localStorage.setItem(SCHLUESSEL, wert);
-  } catch {
-    // siehe lesen()
-  }
-}
