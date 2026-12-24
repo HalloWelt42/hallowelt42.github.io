@@ -31,8 +31,9 @@ const seite = z.discriminatedUnion("art", [
 ]);
 
 const buch = z
-  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional() })
-  .refine((b) => (b.seiten === undefined) === (b.in_arbeit === true), "braucht entweder seiten oder in_arbeit = true");
+  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional() })
+  .refine((b) => (b.seiten === undefined) === (b.in_arbeit === true), "braucht entweder seiten oder in_arbeit = true")
+  .refine((b) => !(b.in_arbeit && b.epub), "ein Buch in Arbeit hat noch kein EPUB");
 
 // Die Datei gehört dem Profil: Felder, die nur dort gelten, werden überlesen
 const projekt = z.object({ name: wort, icon: wort, repo: wort, link: z.url().optional(), seite: seite.optional() });
@@ -78,11 +79,13 @@ const gross = (e: Eintrag): GrossesProjekt | undefined =>
 const klein = (e: Eintrag): KleinesProjekt | undefined =>
   e.seite?.art === "klein" ? { ...grundlage(e), ...e.seite } : undefined;
 
-const alsBuch = ({ kennung, titel, untertitel, seiten, satz, begleitmaterial }: z.infer<typeof buch>): Buch => ({
+const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial }: z.infer<typeof buch>): Buch => ({
   kennung,
   titel,
   untertitel,
   ...(seiten ? { seiten } : {}),
+  ...(auflage ? { auflage } : {}),
+  ...(epub ? { epub } : {}),
   satz,
   ...(begleitmaterial ? { begleitmaterial: `${KONTO}/${begleitmaterial}` } : {}),
 });

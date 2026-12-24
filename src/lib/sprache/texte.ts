@@ -32,6 +32,7 @@ export interface Texte {
   readonly laden: string;
   readonly begleitmaterial: string;
   readonly seiten: string;
+  readonly auflage: (nummer: number) => string;
   readonly inArbeit: string;
   readonly fehlt: string;
   readonly fehltSatz: string;
@@ -69,6 +70,7 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     laden: "Herunterladen",
     begleitmaterial: "Begleitmaterial",
     seiten: "Seiten",
+    auflage: (nummer) => `${nummer}. Auflage`,
     inArbeit: "In Arbeit",
     fehlt: "Hier ist nichts",
     fehltSatz: "Diese Seite gibt es nicht oder nicht mehr.",
@@ -104,6 +106,7 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     laden: "Download",
     begleitmaterial: "Companion files",
     seiten: "pages",
+    auflage: (nummer) => `Edition ${nummer}`,
     inArbeit: "In progress",
     fehlt: "Nothing here",
     fehltSatz: "This page doesn't exist, or not any more.",

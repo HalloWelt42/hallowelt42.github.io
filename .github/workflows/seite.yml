@@ -39,7 +39,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       # Die Bücher liegen als Dateien am Release, nicht in der Versionsgeschichte. Aus der Seite heraus öffnet sie der Browser, statt sie zu laden
-      - run: gh release download buecher --repo "$GITHUB_REPOSITORY" --pattern '*.pdf' --dir dist/buecher
+      - run: gh release download buecher --repo "$GITHUB_REPOSITORY" --pattern '*.pdf' --pattern '*.epub' --dir dist/buecher
       # Fußzeile, Installation als App und Betrieb ohne Netz
       - uses: HalloWelt42/appkern/oberflaeche/oeffentlich@oeffentlich-1
         with:

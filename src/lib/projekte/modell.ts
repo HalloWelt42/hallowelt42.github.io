@@ -64,6 +64,10 @@ export interface Buch {
   readonly untertitel: string;
   /** Fehlt, solange das Buch in Arbeit ist: Dann gibt es noch keine Datei zum Lesen */
   readonly seiten?: number;
+  /** Fehlt bei der ersten Auflage */
+  readonly auflage?: number;
+  /** Das Buch gibt es zusätzlich als EPUB */
+  readonly epub?: true;
   readonly satz: Zweisprachig;
   /** Adresse des Repos mit Quelltexten zum Buch */
   readonly begleitmaterial?: string;

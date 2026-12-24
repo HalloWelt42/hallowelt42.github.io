@@ -20,7 +20,7 @@ npm run build
 
 ## Ausliefern
 
-Der Ablauf `.github/workflows/seite.yml` baut bei jedem Push und einmal am Tag. Die Bücher holt er aus dem Release `buecher`, Dateiname ist die Kennung aus der `projekte.toml`.
+Der Ablauf `.github/workflows/seite.yml` baut bei jedem Push und einmal am Tag. Die Bücher holt er aus dem Release `buecher`, Dateiname ist die Kennung aus der `projekte.toml`. Mit `epub = true` gehört neben die PDF-Datei auch ein EPUB, `auflage` nennt die Auflage ab der zweiten.
 
 ## Lizenz
 

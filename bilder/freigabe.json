@@ -1269,13 +1269,13 @@
         "datei": "buecher/hexagonal-240.webp",
         "breite": 240,
         "hoehe": 340,
-        "sha256": "2e41002377bde65719828f230b9544b377e8af88639091baa9ac85785692b400"
+        "sha256": "2282eef516fa94452c9d5c711158c012c283d264143fe41ee3464e9cedfa99a5"
       },
       {
         "datei": "buecher/hexagonal-640.webp",
         "breite": 640,
         "hoehe": 906,
-        "sha256": "08201ffbb3b2a712e058bdb71691580cb17530224f837bc4b11de90e06097d78"
+        "sha256": "fb52264bf3aabe0ce6811eb7b09a7fdb306f3fe2cbcf692231a67e58717af1ab"
       }
     ],
     "ki-modelle-lokal": [

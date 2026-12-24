@@ -51,7 +51,7 @@ export interface Buchkarte {
   readonly titel: string;
   readonly satz: string;
   /** Fehlt bei einem Buch in Arbeit */
-  readonly ausgabe?: { readonly seiten: number; readonly pdf: string };
+  readonly ausgabe?: { readonly seiten: number; readonly auflage?: number; readonly pdf: string; readonly epub?: string };
   readonly begleitmaterial?: string;
   readonly bild: Bild;
 }
@@ -64,7 +64,7 @@ export interface Vorratsbild {
 }
 
 export const iconpfad = (datei: string): string => `/icons/${datei}`;
-export const pdfpfad = (kennung: string): string => `/buecher/${kennung}.pdf`;
+export const buchpfad = (kennung: string, art: "pdf" | "epub"): string => `/buecher/${kennung}.${art}`;
 
 export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestand: Bildbestand, sprache: Sprache) {
   const gruppe = (kennung: string): Gruppentitel => ({ kennung, titel: gruppen.find((g) => g.kennung === kennung)?.titel[sprache] ?? "" });
@@ -90,11 +90,11 @@ export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestan
     };
   };
   const seiten = grosse.map(projektseite);
-  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, begleitmaterial }: Buch): Buchkarte => ({
+  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial }: Buch): Buchkarte => ({
     kennung,
     titel,
     satz: satz[sprache],
-    ...(anzahl ? { ausgabe: { seiten: anzahl, pdf: pdfpfad(kennung) } } : {}),
+    ...(anzahl ? { ausgabe: { seiten: anzahl, ...(auflage ? { auflage } : {}), pdf: buchpfad(kennung, "pdf"), ...(epub ? { epub: buchpfad(kennung, "epub") } : {}) } } : {}),
     ...(begleitmaterial ? { begleitmaterial } : {}),
     bild: finden(bestand.buecher, kennung),
   });

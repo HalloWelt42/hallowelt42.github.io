@@ -29,6 +29,7 @@ const ziele = new Map();
 for (const datei of dateien) {
   const name = relative(ordner, datei);
   if (extname(datei) === ".pdf" && readFileSync(datei).subarray(0, 5).toString() !== "%PDF-") befunde.add(`${name}: kein PDF`);
+  if (extname(datei) === ".epub" && readFileSync(datei).subarray(30, 58).toString() !== "mimetypeapplication/epub+zip") befunde.add(`${name}: kein EPUB`);
   if (!TEXTDATEIEN.has(extname(datei))) continue;
   const text = readFileSync(datei, "utf8");
   for (const [art, muster] of Object.entries(PRIVAT)) for (const [fund] of text.matchAll(muster)) befunde.add(`${name}: ${art} ${fund}`);
