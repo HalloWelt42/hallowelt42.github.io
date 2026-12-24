@@ -4,9 +4,10 @@
   import Seitenkopf from "../../../teile/Seitenkopf.svelte";
   import Szene from "../../../teile/Szene.svelte";
 
-  /** Das Regal. Das erste Buch liegt breit, damit neun Bücher zwei volle Reihen ergeben. */
+  /** Das Regal. Bei ungerader Anzahl liegt das erste Buch breit, damit die Reihen voll werden. */
   let { data } = $props();
   const t = $derived(TEXTE[data.sprache]);
+  const breites = $derived(data.buecher.length % 2 === 1 ? data.buecher[0] : undefined);
 </script>
 
 <Seitenkopf titel="{t.bereich.buecher} - HalloWelt42" beschreibung={t.buecherSatz} szene={data.szene} />
@@ -15,7 +16,7 @@
 <h1>{t.bereich.buecher}</h1>
 <p>{t.buecherSatz}</p>
 <div class="regal">
-  {#each data.buecher as buch, i (buch.kennung)}<div class={{ breit: i === 0 }}><Buch {buch} {t} breit={i === 0} /></div>{/each}
+  {#each data.buecher as buch (buch.kennung)}<div class={{ breit: buch === breites }}><Buch {buch} {t} breit={buch === breites} /></div>{/each}
 </div>
 
 <style>

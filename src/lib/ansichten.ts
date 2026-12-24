@@ -50,8 +50,8 @@ export interface Buchkarte {
   readonly kennung: string;
   readonly titel: string;
   readonly satz: string;
-  readonly seiten: number;
-  readonly pdf: string;
+  /** Fehlt bei einem Buch in Arbeit */
+  readonly ausgabe?: { readonly seiten: number; readonly pdf: string };
   readonly begleitmaterial?: string;
   readonly bild: Bild;
 }
@@ -94,8 +94,7 @@ export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestan
     kennung,
     titel,
     satz: satz[sprache],
-    seiten: anzahl,
-    pdf: pdfpfad(kennung),
+    ...(anzahl ? { ausgabe: { seiten: anzahl, pdf: pdfpfad(kennung) } } : {}),
     ...(begleitmaterial ? { begleitmaterial } : {}),
     bild: finden(bestand.buecher, kennung),
   });

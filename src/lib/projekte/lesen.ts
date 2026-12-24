@@ -30,7 +30,9 @@ const seite = z.discriminatedUnion("art", [
   z.strictObject({ art: z.literal("klein"), ...grundfelder }),
 ]);
 
-const buch = z.strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive(), satz: zweisprachig, begleitmaterial: wort.optional() });
+const buch = z
+  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional() })
+  .refine((b) => (b.seiten === undefined) === (b.in_arbeit === true), "braucht entweder seiten oder in_arbeit = true");
 
 // Die Datei gehört dem Profil: Felder, die nur dort gelten, werden überlesen
 const projekt = z.object({ name: wort, icon: wort, repo: wort, link: z.url().optional(), seite: seite.optional() });
@@ -76,8 +78,14 @@ const gross = (e: Eintrag): GrossesProjekt | undefined =>
 const klein = (e: Eintrag): KleinesProjekt | undefined =>
   e.seite?.art === "klein" ? { ...grundlage(e), ...e.seite } : undefined;
 
-const alsBuch = ({ begleitmaterial, ...rest }: z.infer<typeof buch>): Buch =>
-  begleitmaterial ? { ...rest, begleitmaterial: `${KONTO}/${begleitmaterial}` } : rest;
+const alsBuch = ({ kennung, titel, untertitel, seiten, satz, begleitmaterial }: z.infer<typeof buch>): Buch => ({
+  kennung,
+  titel,
+  untertitel,
+  ...(seiten ? { seiten } : {}),
+  satz,
+  ...(begleitmaterial ? { begleitmaterial: `${KONTO}/${begleitmaterial}` } : {}),
+});
 
 /** Prüfungen, die mehrere Einträge betreffen. */
 function zusammenhaenge(gruppen: Gruppe[], grosse: GrossesProjekt[], kleine: KleinesProjekt[], buecher: Buch[]): string[] {

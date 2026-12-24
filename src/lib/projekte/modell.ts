@@ -62,7 +62,8 @@ export interface Buch {
   readonly kennung: string;
   readonly titel: string;
   readonly untertitel: string;
-  readonly seiten: number;
+  /** Fehlt, solange das Buch in Arbeit ist: Dann gibt es noch keine Datei zum Lesen */
+  readonly seiten?: number;
   readonly satz: Zweisprachig;
   /** Adresse des Repos mit Quelltexten zum Buch */
   readonly begleitmaterial?: string;

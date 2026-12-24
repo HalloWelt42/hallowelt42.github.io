@@ -5,7 +5,7 @@
   import Glas from "./Glas.svelte";
   import Taste from "./Taste.svelte";
 
-  /** Ein Buch im Regal mit Titelbild, Lesen und Herunterladen. */
+  /** Ein Buch im Regal mit Titelbild, Lesen und Herunterladen. Ein Buch in Arbeit hat noch keine Tasten. */
   interface Props {
     buch: Buchkarte;
     t: Texte;
@@ -21,12 +21,16 @@
   <div class="worte">
     <h2 lang="de">{buch.titel}</h2>
     <p class="satz">{buch.satz}</p>
-    <p class="seiten"><span class="zahl">{buch.seiten}</span> {t.seiten}</p>
-    <div class={["tasten", { drei: buch.begleitmaterial }]}>
-      <Taste symbol="lesen" text={t.lesen} ziel={buch.pdf} />
-      <Taste nurSymbol symbol="laden" text={t.laden} ziel={buch.pdf} datei />
-      {#if buch.begleitmaterial}<Taste nurSymbol symbol="ordner" text={t.begleitmaterial} ziel={buch.begleitmaterial} />{/if}
-    </div>
+    {#if buch.ausgabe}
+      <p class="seiten"><span class="zahl">{buch.ausgabe.seiten}</span> {t.seiten}</p>
+      <div class={["tasten", { drei: buch.begleitmaterial }]}>
+        <Taste symbol="lesen" text={t.lesen} ziel={buch.ausgabe.pdf} />
+        <Taste nurSymbol symbol="laden" text={t.laden} ziel={buch.ausgabe.pdf} datei />
+        {#if buch.begleitmaterial}<Taste nurSymbol symbol="ordner" text={t.begleitmaterial} ziel={buch.begleitmaterial} />{/if}
+      </div>
+    {:else}
+      <p class="seiten">{t.inArbeit}</p>
+    {/if}
   </div>
 </Glas>
 

@@ -1347,6 +1347,20 @@
         "hoehe": 905,
         "sha256": "a7f042991e2863552184c435549080e98d7f6a4bd9b128fc8203515ef0f3c40a"
       }
+    ],
+    "zahlenreich-uebungsbuch": [
+      {
+        "datei": "buecher/zahlenreich-uebungsbuch-240.webp",
+        "breite": 240,
+        "hoehe": 340,
+        "sha256": "503dd5a6693763aa96d35cbc13f9d15631a0b8d9eb83ede7b8cfbe384dd3bc40"
+      },
+      {
+        "datei": "buecher/zahlenreich-uebungsbuch-640.webp",
+        "breite": 640,
+        "hoehe": 906,
+        "sha256": "45c8c95150c2d14551774337576e8ee714ba2ada7dcc37b5f2e6af11ed7b117d"
+      }
     ]
   }
 }

@@ -71,6 +71,16 @@ test("Bücher bringen Seiten und den Link zum Begleitmaterial mit", () => {
   ]);
 });
 
+test("ein Buch in Arbeit hat keine Seitenzahl", () => {
+  const [buch] = sammlungLesen(DATEN.replace("seiten = 120", "in_arbeit = true")).buecher;
+  expect(buch).not.toHaveProperty("seiten");
+});
+
+test("ein Buch braucht entweder seiten oder in_arbeit", () => {
+  expect(befunde("seiten = 120", "").join()).toContain("entweder seiten oder in_arbeit");
+  expect(befunde("seiten = 120", "seiten = 120\nin_arbeit = true").join()).toContain("entweder seiten oder in_arbeit");
+});
+
 test("ein unbekanntes Symbol fällt auf", () => {
   expect(befunde('symbol = "bilder"', 'symbol = "einhorn"').join()).toContain('Symbol "einhorn" gibt es nicht');
 });
