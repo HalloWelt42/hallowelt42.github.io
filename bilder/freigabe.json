@@ -1311,13 +1311,13 @@
         "datei": "buecher/technologie-kompendium-240.webp",
         "breite": 240,
         "hoehe": 340,
-        "sha256": "39b502f37df9908aede22c10cf43078ca615b401db60467d15aa98ffbbc23632"
+        "sha256": "240d054c7d473ec419077cbd6f3ece4107790fc4473115a9abab395a2f92064c"
       },
       {
         "datei": "buecher/technologie-kompendium-640.webp",
         "breite": 640,
         "hoehe": 906,
-        "sha256": "bda544e8593130783b93db5764f50659559a77df1adacec674c66193c403815e"
+        "sha256": "cf03d23134d1379eb3dea6a07784c62ef20da6e530b5299034b9fc9007b4d332"
       }
     ],
     "voyager-1": [
