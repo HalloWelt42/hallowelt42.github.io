@@ -10,8 +10,8 @@ export interface Rechteck {
 }
 
 export type Form =
-  | "achtel" | "blatt" | "bluete" | "farbkarte" | "film" | "funke" | "karteikarte" | "note"
-  | "punkt" | "puzzle" | "schein" | "seite" | "stern" | "tropfen" | "wolke" | "zettel";
+  | "achtel" | "blatt" | "blitz" | "bluete" | "farbkarte" | "film" | "funke" | "karteikarte" | "note"
+  | "punkt" | "puzzle" | "rotor" | "schein" | "seite" | "stern" | "tropfen" | "wolke" | "zettel";
 
 /** Wie eine Sorte Teilchen aussieht und fliegt. Winkel in Grad (0 rechts, -90 oben), Wege in Bildpunkten, Zeiten in Sekunden. */
 export interface Art {

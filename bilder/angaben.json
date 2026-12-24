@@ -173,6 +173,19 @@
           "en": "All favourites as a list"
         }
       ]
+    },
+    "strombrise": {
+      "mitte": 0.4,
+      "fotos": [
+        {
+          "de": "Karte von Deutschland mit Windparks, Kraftwerken, Wolken und Stromhandel",
+          "en": "Map of Germany with wind farms, power plants, clouds and power trading"
+        },
+        {
+          "de": "So funktioniert ein Windrad, mit Schnittbild und Zahlen",
+          "en": "How a wind turbine works, with a cutaway drawing and figures"
+        }
+      ]
     }
   },
   "szenen": {

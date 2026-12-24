@@ -37,6 +37,18 @@ export const EFFEKTE: Readonly<Record<string, Effekt>> = {
       ereignis: { alle: [1.1, 2.6], quelle: { x: [0.3, 0.92], y: [0.1, 0.5] }, arten: [fern("#ffc766"), fern("#7fb6ff"), fern("#ff9fb4")] },
     },
   },
+  strombrise: {
+    wurf: [
+      // Kleine Windräder heben ab und treiben mit dem Wind davon
+      { ab: "kante", art: { form: "rotor", farben: ["#ffffff", "#e6f0f7", "#cfe3f2"], anzahl: 11, groesse: [30, 58], dauer: [1.5, 2.3], richtung: [-105, -35], tempo: [120, 270], bremse: 0.6, lage: [0, 120], drehen: [240, 620], pendeln: [10, 60] } },
+      { ab: "kante", art: { form: "blitz", farben: ["#d8ff5a", "#ffd45c", "#f4ffc9"], anzahl: 9, groesse: [16, 28], dauer: [0.7, 1.2], richtung: [-140, -40], tempo: [160, 330], schwere: 260, lage: [-18, 18] } },
+    ],
+    // Lichter der Stadt unten im Tal, darüber Pollen und Staub im Wind
+    spiel: { stroeme: [
+      { quelle: { x: [0.47, 0.98], y: [0.625, 0.7] }, art: { form: "schein", farben: ["#ffb14a", "#ffd79a", "#fff0cf"], anzahl: 34, groesse: [4, 10], dauer: [2, 5], flimmern: true } },
+      { quelle: { x: [-0.05, 0.9], y: [0.15, 0.85] }, art: { form: "schein", farben: ["#ffe2b8", "#cfe4ff"], anzahl: 26, groesse: [3, 7], dauer: [4, 8], richtung: [-8, 4], tempo: [45, 120], pendeln: [4, 14], flimmern: true, deckkraft: 0.6 } },
+    ] },
+  },
   radiohub: {
     wurf: [
       { ab: "kante", art: { form: "note", farben: ["#ffd08a", "#ffb347", "#f3f1ec"], anzahl: 7, groesse: [20, 32], dauer: [1.4, 2.1], richtung: [-115, -65], tempo: [90, 170], bremse: 0.35, lage: [-14, 14], pendeln: [-60, 60] } },

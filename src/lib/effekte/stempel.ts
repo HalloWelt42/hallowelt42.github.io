@@ -1,4 +1,4 @@
-import { faMusic, faPuzzlePiece, faStar, type IconDefinition } from "@fortawesome/free-solid-svg-icons";
+import { faBolt, faMusic, faPuzzlePiece, faStar, type IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import type { Form } from "./modell";
 
 /** Kantenlänge eines fertigen Stempels in Bildpunkten; groß genug für das größte Teilchen auf feinen Bildschirmen. */
@@ -44,6 +44,7 @@ function weich(cx: Stift, farbe: string, x: number, y: number, r: number, kern: 
 const ZEICHNER: Readonly<Record<Exclude<Form, "funke">, Zeichner>> = {
   puzzle: symbol(faPuzzlePiece),
   stern: symbol(faStar),
+  blitz: symbol(faBolt),
   note: symbol(faMusic),
   achtel(cx, farbe) {
     cx.fillStyle = cx.strokeStyle = farbe;
@@ -57,6 +58,22 @@ const ZEICHNER: Readonly<Record<Exclude<Form, "funke">, Zeichner>> = {
     cx.lineTo(0.05, -0.44);
     cx.quadraticCurveTo(0.12, -0.22, 0.32, -0.12);
     cx.stroke();
+  },
+  rotor(cx, farbe) {
+    // Drei schlanke Blätter um die Nabe, wie bei einem Windrad
+    cx.fillStyle = farbe;
+    for (let i = 0; i < 3; i++) {
+      cx.beginPath();
+      cx.moveTo(-0.025, 0);
+      cx.quadraticCurveTo(-0.075, -0.14, -0.012, -0.49);
+      cx.lineTo(0.012, -0.49);
+      cx.quadraticCurveTo(0.03, -0.2, 0.03, 0);
+      cx.fill();
+      cx.rotate((2 * Math.PI) / 3);
+    }
+    cx.beginPath();
+    cx.arc(0, 0, 0.065, 0, 7);
+    cx.fill();
   },
   punkt(cx, farbe) {
     cx.fillStyle = farbe;

@@ -960,6 +960,80 @@
         }
       ]
     },
+    "strombrise": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/strombrise/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "8798d9cfd64bdd8b2b826f0622d323a92661d551f7ddc48dab67c33dbce61d86"
+            },
+            {
+              "datei": "projekte/strombrise/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "07b5c77250de9f85f949b02700698599377c697a79a9c8169919dc7a73bc1f50"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/strombrise/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "9b2bed8d8af207319cec7b43ea9848e282b7cd3844b4a7b2fc5dc381c21b539b"
+            },
+            {
+              "datei": "projekte/strombrise/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "bac691172fc229c707e1ad9ad4de88f89ef0365618f6e87d40edadf71a75c327"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/strombrise/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "3c78cfb1fab261e457f4ae71a9c8a361bc062cf0814ec0864e93869945f4d8db"
+        },
+        {
+          "datei": "projekte/strombrise/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "bef066950ae3d8844eb51ff19fa8e25e805cd858280d9b55fd4cfc233012a9ed"
+        },
+        {
+          "datei": "projekte/strombrise/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "2a1888fd6464357636487caf074977af79daee97b5069b15c1271c2f3a5f43f9"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/strombrise/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "b28ba60aacf5bd8bf320eba545e33d32b6b07257b9c41d70faf0360e9109688d"
+        },
+        {
+          "datei": "projekte/strombrise/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "7b7d46e4cf5db4d94eed2e304758616a1dadfaa953eec61dec556d6631b6e151"
+        }
+      ]
+    },
     "strukturblick": {
       "fotos": [
         {
