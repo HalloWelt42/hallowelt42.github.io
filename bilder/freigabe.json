@@ -1352,14 +1352,14 @@
       {
         "datei": "buecher/zahlenreich-uebungsbuch-240.webp",
         "breite": 240,
-        "hoehe": 340,
-        "sha256": "503dd5a6693763aa96d35cbc13f9d15631a0b8d9eb83ede7b8cfbe384dd3bc40"
+        "hoehe": 339,
+        "sha256": "4878d11010572f921d74cabc86babf1e9df7f9fda01abbb803134ed3414ce472"
       },
       {
         "datei": "buecher/zahlenreich-uebungsbuch-640.webp",
         "breite": 640,
-        "hoehe": 906,
-        "sha256": "45c8c95150c2d14551774337576e8ee714ba2ada7dcc37b5f2e6af11ed7b117d"
+        "hoehe": 905,
+        "sha256": "deb84baa9fb26688a1dd795c6e1e61ad6c5f8cab645d0dbb86248d514b7c3423"
       }
     ]
   }
