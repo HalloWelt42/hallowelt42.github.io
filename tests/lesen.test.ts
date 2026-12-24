@@ -87,6 +87,14 @@ test("ein Buch nennt Auflage und EPUB", () => {
   expect(befunde("seiten = 120", "in_arbeit = true\nepub = true").join()).toContain("noch kein EPUB");
 });
 
+test("ein Buch bringt seine einzelnen Teile mit, jede Kennung nur einmal", () => {
+  const teil = (kennung: string) => `seiten = 120\nteile = [{ kennung = "${kennung}", titel = { de = "Band 1", en = "Volume 1" }, seiten = 40 }]`;
+  const [buch] = sammlungLesen(DATEN.replace("seiten = 120", teil("erstes-buch-1"))).buecher;
+  expect(buch?.teile).toEqual([{ kennung: "erstes-buch-1", titel: { de: "Band 1", en: "Volume 1" }, seiten: 40 }]);
+  expect(befunde("seiten = 120", teil("erstes-buch")).join()).toContain('Buch "erstes-buch" steht mehrfach da');
+  expect(befunde("seiten = 120", teil("erstes-buch-1").replace("seiten = 120", "in_arbeit = true")).join()).toContain("noch keine Teile");
+});
+
 test("ein unbekanntes Symbol fällt auf", () => {
   expect(befunde('symbol = "bilder"', 'symbol = "einhorn"').join()).toContain('Symbol "einhorn" gibt es nicht');
 });

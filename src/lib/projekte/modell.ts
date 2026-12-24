@@ -57,6 +57,13 @@ export interface KleinesProjekt extends Grundlage {
 
 export type Projekt = GrossesProjekt | KleinesProjekt;
 
+/** Ein einzeln erhältlicher Teil eines Buchs, etwa ein Band oder die Leseprobe, in denselben Formaten wie das Buch. */
+export interface Buchteil {
+  readonly kennung: string;
+  readonly titel: Zweisprachig;
+  readonly seiten: number;
+}
+
 /** Ein Buch aus dem Regal. Die Bücher sind auf Deutsch geschrieben, deshalb gibt es Titel und Untertitel nur einmal. */
 export interface Buch {
   readonly kennung: string;
@@ -71,6 +78,7 @@ export interface Buch {
   readonly satz: Zweisprachig;
   /** Adresse des Repos mit Quelltexten zum Buch */
   readonly begleitmaterial?: string;
+  readonly teile?: readonly Buchteil[];
 }
 
 /** Alles, was die Seite über Projekte und Bücher weiß, in der Reihenfolge der Anzeige. */

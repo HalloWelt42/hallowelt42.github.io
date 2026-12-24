@@ -30,10 +30,12 @@ const seite = z.discriminatedUnion("art", [
   z.strictObject({ art: z.literal("klein"), ...grundfelder }),
 ]);
 
+const buchteil = z.strictObject({ kennung, titel: zweisprachig, seiten: z.int().positive() });
 const buch = z
-  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional() })
+  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional(), teile: z.array(buchteil).min(1).optional() })
   .refine((b) => (b.seiten === undefined) === (b.in_arbeit === true), "braucht entweder seiten oder in_arbeit = true")
-  .refine((b) => !(b.in_arbeit && b.epub), "ein Buch in Arbeit hat noch kein EPUB");
+  .refine((b) => !(b.in_arbeit && b.epub), "ein Buch in Arbeit hat noch kein EPUB")
+  .refine((b) => !(b.in_arbeit && b.teile), "ein Buch in Arbeit hat noch keine Teile");
 
 // Die Datei gehört dem Profil: Felder, die nur dort gelten, werden überlesen
 const projekt = z.object({ name: wort, icon: wort, repo: wort, link: z.url().optional(), seite: seite.optional() });
@@ -79,7 +81,7 @@ const gross = (e: Eintrag): GrossesProjekt | undefined =>
 const klein = (e: Eintrag): KleinesProjekt | undefined =>
   e.seite?.art === "klein" ? { ...grundlage(e), ...e.seite } : undefined;
 
-const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial }: z.infer<typeof buch>): Buch => ({
+const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial, teile }: z.infer<typeof buch>): Buch => ({
   kennung,
   titel,
   untertitel,
@@ -88,6 +90,7 @@ const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begl
   ...(epub ? { epub } : {}),
   satz,
   ...(begleitmaterial ? { begleitmaterial: `${KONTO}/${begleitmaterial}` } : {}),
+  ...(teile ? { teile } : {}),
 });
 
 /** Prüfungen, die mehrere Einträge betreffen. */
@@ -97,7 +100,7 @@ function zusammenhaenge(gruppen: Gruppe[], grosse: GrossesProjekt[], kleine: Kle
   return [
     ...doppelte(gruppen.map((g) => g.kennung)).map((k) => `Gruppe "${k}" steht mehrfach da`),
     ...doppelte(alle.map((p) => p.kennung)).map((k) => `Kennung "${k}" ist mehrfach vergeben`),
-    ...doppelte(buecher.map((b) => b.kennung)).map((k) => `Buch "${k}" steht mehrfach da`),
+    ...doppelte(buecher.flatMap((b) => [b.kennung, ...(b.teile ?? []).map((teil) => teil.kennung)])).map((k) => `Buch "${k}" steht mehrfach da`),
     ...doppelte(grosse.map((p) => p.platz)).map((n) => `Platz ${n} ist mehrfach vergeben`),
     ...alle.filter((p) => !bekannt.has(p.gruppe)).map((p) => `${p.name}: Gruppe "${p.gruppe}" gibt es nicht`),
   ];

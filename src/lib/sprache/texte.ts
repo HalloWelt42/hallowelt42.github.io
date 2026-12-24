@@ -31,6 +31,7 @@ export interface Texte {
   readonly lesen: string;
   readonly laden: string;
   readonly begleitmaterial: string;
+  readonly teile: string;
   readonly seiten: string;
   readonly auflage: (nummer: number) => string;
   readonly inArbeit: string;
@@ -69,6 +70,7 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     lesen: "Lesen",
     laden: "Herunterladen",
     begleitmaterial: "Begleitmaterial",
+    teile: "Einzelne Teile",
     seiten: "Seiten",
     auflage: (nummer) => `${nummer}. Auflage`,
     inArbeit: "In Arbeit",
@@ -105,6 +107,7 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     lesen: "Read",
     laden: "Download",
     begleitmaterial: "Companion files",
+    teile: "Single parts",
     seiten: "pages",
     auflage: (nummer) => `Edition ${nummer}`,
     inArbeit: "In progress",

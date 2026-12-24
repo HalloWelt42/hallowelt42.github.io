@@ -3,6 +3,7 @@
   import { BREITEN, groesste, srcset } from "../lib/bilder/modell";
   import type { Texte } from "../lib/sprache/texte";
   import Glas from "./Glas.svelte";
+  import Buchteile from "./Buchteile.svelte";
   import Taste from "./Taste.svelte";
 
   /** Ein Buch im Regal mit Titelbild, Lesen und Herunterladen. Gibt es auch ein EPUB, lädt je eine Taste das Format. Ein Buch in Arbeit hat noch keine Tasten. */
@@ -23,7 +24,7 @@
     <p class="satz">{buch.satz}</p>
     {#if buch.ausgabe}
       <p class="seiten">{buch.ausgabe.auflage ? `${t.auflage(buch.ausgabe.auflage)}, ` : ""}<span class="zahl">{buch.ausgabe.seiten}</span> {t.seiten}</p>
-      <div class={["tasten", { drei: buch.begleitmaterial, formate: buch.ausgabe.epub }]}>
+      <div class={["tasten", { drei: buch.begleitmaterial || buch.teile, formate: buch.ausgabe.epub }]}>
         {#if buch.ausgabe.epub}
           <Taste symbol="laden" text="PDF" ziel={buch.ausgabe.pdf} datei />
           <Taste symbol="laden" text="EPUB" ziel={buch.ausgabe.epub} datei />
@@ -32,6 +33,7 @@
           <Taste nurSymbol symbol="laden" text={t.laden} ziel={buch.ausgabe.pdf} datei />
         {/if}
         {#if buch.begleitmaterial}<Taste nurSymbol symbol="ordner" text={t.begleitmaterial} ziel={buch.begleitmaterial} />{/if}
+        {#if buch.teile}<Buchteile titel={buch.titel} teile={buch.teile} {t} />{/if}
       </div>
     {:else}
       <p class="seiten">{t.inArbeit}</p>

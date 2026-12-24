@@ -46,12 +46,26 @@ export interface Kleinkarte {
   readonly icon: string;
 }
 
+/** Die Dateien einer Ausgabe zum Lesen und Herunterladen. */
+export interface Ausgabe {
+  readonly seiten: number;
+  readonly pdf: string;
+  readonly epub?: string;
+}
+
+export interface Teilkarte extends Ausgabe {
+  readonly kennung: string;
+  readonly titel: string;
+}
+
 export interface Buchkarte {
   readonly kennung: string;
   readonly titel: string;
   readonly satz: string;
   /** Fehlt bei einem Buch in Arbeit */
-  readonly ausgabe?: { readonly seiten: number; readonly auflage?: number; readonly pdf: string; readonly epub?: string };
+  readonly ausgabe?: Ausgabe & { readonly auflage?: number };
+  /** Bände und Leseprobe, die es einzeln gibt */
+  readonly teile?: readonly Teilkarte[];
   readonly begleitmaterial?: string;
   readonly bild: Bild;
 }
@@ -65,6 +79,8 @@ export interface Vorratsbild {
 
 export const iconpfad = (datei: string): string => `/icons/${datei}`;
 export const buchpfad = (kennung: string, art: "pdf" | "epub"): string => `/buecher/${kennung}.${art}`;
+
+const ausgabe = (kennung: string, seiten: number, epub = false): Ausgabe => ({ seiten, pdf: buchpfad(kennung, "pdf"), ...(epub ? { epub: buchpfad(kennung, "epub") } : {}) });
 
 export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestand: Bildbestand, sprache: Sprache) {
   const gruppe = (kennung: string): Gruppentitel => ({ kennung, titel: gruppen.find((g) => g.kennung === kennung)?.titel[sprache] ?? "" });
@@ -90,11 +106,12 @@ export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestan
     };
   };
   const seiten = grosse.map(projektseite);
-  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial }: Buch): Buchkarte => ({
+  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial, teile }: Buch): Buchkarte => ({
     kennung,
     titel,
     satz: satz[sprache],
-    ...(anzahl ? { ausgabe: { seiten: anzahl, ...(auflage ? { auflage } : {}), pdf: buchpfad(kennung, "pdf"), ...(epub ? { epub: buchpfad(kennung, "epub") } : {}) } } : {}),
+    ...(anzahl ? { ausgabe: { ...ausgabe(kennung, anzahl, epub), ...(auflage ? { auflage } : {}) } } : {}),
+    ...(teile ? { teile: teile.map((teil) => ({ kennung: teil.kennung, titel: teil.titel[sprache], ...ausgabe(teil.kennung, teil.seiten, epub) })) } : {}),
     ...(begleitmaterial ? { begleitmaterial } : {}),
     bild: finden(bestand.buecher, kennung),
   });
