@@ -960,6 +960,116 @@
         }
       ]
     },
+    "sternenwarte": {
+      "fotos": [
+        {
+          "nummer": 1,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/sternenwarte/foto-1-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "99db807dc88b09b6451a4968e13012ddedf2b6e872ea12f0582b599a2a4000fa"
+            },
+            {
+              "datei": "projekte/sternenwarte/foto-1-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "3cdeeb76ec7e3eadc050655d270b91f221a8b9f8c6b2a41966fba4b13f427933"
+            }
+          ]
+        },
+        {
+          "nummer": 2,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/sternenwarte/foto-2-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "d641f6b1dddb73a3183f1c730db58b3cbeb53d9e25f78cc166497918d7fde269"
+            },
+            {
+              "datei": "projekte/sternenwarte/foto-2-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "bc71e524e013072181d72fcbfc32503f6a19c0ccce5e2f90874d1f19f95fe8b6"
+            }
+          ]
+        },
+        {
+          "nummer": 3,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/sternenwarte/foto-3-de-800.webp",
+              "breite": 800,
+              "hoehe": 500,
+              "sha256": "bf092f355ba7e4c3118c7fe79de0c50803fb9b0d695e8587db9697a699b0191f"
+            },
+            {
+              "datei": "projekte/sternenwarte/foto-3-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1000,
+              "sha256": "12879b12e6bfadce3d3a7f261a945a8659f962325adc69d9e1f4c632f42abfb3"
+            }
+          ]
+        },
+        {
+          "nummer": 4,
+          "sprache": "de",
+          "groessen": [
+            {
+              "datei": "projekte/sternenwarte/foto-4-de-800.webp",
+              "breite": 800,
+              "hoehe": 556,
+              "sha256": "69e9342a59a3ce9e718d6f8f6ac04729de50da87b68425c0b23087db81a1d679"
+            },
+            {
+              "datei": "projekte/sternenwarte/foto-4-de-1600.webp",
+              "breite": 1600,
+              "hoehe": 1112,
+              "sha256": "5c446c0c740ad6a042b15bdfc36967ddfa7f8f55ca29a4757940b1c478c938d1"
+            }
+          ]
+        }
+      ],
+      "motiv": [
+        {
+          "datei": "projekte/sternenwarte/motiv-480.webp",
+          "breite": 480,
+          "hoehe": 272,
+          "sha256": "ba9f1ce6a549acb05e991c9a9022d85a7f9555014ae80b484d13f4be38c7662b"
+        },
+        {
+          "datei": "projekte/sternenwarte/motiv-1280.webp",
+          "breite": 1280,
+          "hoehe": 725,
+          "sha256": "00dde8c6aa716996748a78035bf88625e3f8df999b30b2b861ee96d9e008d2cd"
+        },
+        {
+          "datei": "projekte/sternenwarte/motiv-1920.webp",
+          "breite": 1920,
+          "hoehe": 1088,
+          "sha256": "bfbb29c4892aec8e9a3beecbbd58f9865c0eeff4655f1c83aa7b3c5f476796e0"
+        }
+      ],
+      "hoch": [
+        {
+          "datei": "projekte/sternenwarte/hoch-360.webp",
+          "breite": 360,
+          "hoehe": 640,
+          "sha256": "aee9bf58e123d0a791938b74916b7f3b66d078b59bec9b27e94ce787dc6a74df"
+        },
+        {
+          "datei": "projekte/sternenwarte/hoch-612.webp",
+          "breite": 612,
+          "hoehe": 1088,
+          "sha256": "c83b0e6c7800461402c97c8a6302bb9149cc8e3b96632781b48cca8add90aff2"
+        }
+      ]
+    },
     "strombrise": {
       "fotos": [
         {

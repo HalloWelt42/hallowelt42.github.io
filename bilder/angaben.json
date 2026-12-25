@@ -186,6 +186,27 @@
           "en": "How a wind turbine works, with a cutaway drawing and figures"
         }
       ]
+    },
+    "sternenwarte": {
+      "mitte": 0.53,
+      "fotos": [
+        {
+          "de": "Sternkarte mit Orionnebel, Höhenkurve und drei Kugeln für Ziel, Sonne und Mond",
+          "en": "Star map with the Orion Nebula, altitude curve and three globes for target, sun and moon"
+        },
+        {
+          "de": "Eigener Stapel neben dem Stapel des Teleskops",
+          "en": "Your own stack next to the one made by the telescope"
+        },
+        {
+          "de": "Wikipedia-Artikel zum Orionnebel neben den eigenen Aufnahmen",
+          "en": "Wikipedia article on the Orion Nebula next to your own shots"
+        },
+        {
+          "de": "Draußen auf dem iPad: Karte, Ziele und Hilfe beim Ausrichten",
+          "en": "Out in the field on an iPad: map, targets and help with aiming"
+        }
+      ]
     }
   },
   "szenen": {

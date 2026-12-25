@@ -49,6 +49,15 @@ export const EFFEKTE: Readonly<Record<string, Effekt>> = {
       { quelle: { x: [-0.05, 0.9], y: [0.15, 0.85] }, art: { form: "schein", farben: ["#ffe2b8", "#cfe4ff"], anzahl: 26, groesse: [3, 7], dauer: [4, 8], richtung: [-8, 4], tempo: [45, 120], pendeln: [4, 14], flimmern: true, deckkraft: 0.6 } },
     ] },
   },
+  sternenwarte: {
+    wurf: [
+      // Sternschnuppen schießen schräg davon, dazu funkeln Sterne auf
+      { ab: "kante", art: { form: "funke", farben: ["#ffffff", "#bcd4ff", "#ffd9a0"], anzahl: 18, groesse: [1, 1.5], dauer: [0.7, 1.2], richtung: [-60, -20], tempo: [260, 520], bremse: 0.5 } },
+      { ab: "kante", art: { form: "stern", farben: ["#fff3d0", "#bcd4ff", "#e6a4ff", "#ff9fb4"], anzahl: 12, groesse: [10, 24], dauer: [1.1, 1.8], richtung: [-130, -50], tempo: [90, 230], schwere: 60, bremse: 0.7, lage: [0, 90], drehen: [-80, 80], flimmern: true } },
+    ],
+    // Sterne am Himmel über dem Teleskop
+    spiel: { stroeme: [{ quelle: { x: [0.05, 1], y: [0, 0.55] }, art: { form: "schein", farben: ["#ffffff", "#cfe0ff", "#ffe6c0"], anzahl: 46, groesse: [3, 8], dauer: [2.5, 6], flimmern: true } }] },
+  },
   radiohub: {
     wurf: [
       { ab: "kante", art: { form: "note", farben: ["#ffd08a", "#ffb347", "#f3f1ec"], anzahl: 7, groesse: [20, 32], dauer: [1.4, 2.1], richtung: [-115, -65], tempo: [90, 170], bremse: 0.35, lage: [-14, 14], pendeln: [-60, 60] } },
