@@ -1236,6 +1236,20 @@
         "sha256": "f1d664622a4c00b055b1f870d51070f92ec102da8aa6635e3719b63ab8f8c64f"
       }
     ],
+    "bitgefluester": [
+      {
+        "datei": "buecher/bitgefluester-240.webp",
+        "breite": 240,
+        "hoehe": 339,
+        "sha256": "d2a74c1194c7aeb979234ede46452d9733160d6197ae30be02506788a1eae3d2"
+      },
+      {
+        "datei": "buecher/bitgefluester-640.webp",
+        "breite": 640,
+        "hoehe": 905,
+        "sha256": "08c5d7fe97dae1dcaece52aff45f5019826e07be507197a0c0e9f365c8f21299"
+      }
+    ],
     "discord": [
       {
         "datei": "buecher/discord-240.webp",
@@ -1290,6 +1304,20 @@
         "breite": 640,
         "hoehe": 905,
         "sha256": "7ae8cf915129bc17f88c2d57784c61aec2c2776934a804f8ba38020e16448a0a"
+      }
+    ],
+    "kraeftespiel": [
+      {
+        "datei": "buecher/kraeftespiel-240.webp",
+        "breite": 240,
+        "hoehe": 339,
+        "sha256": "ddbeeb6b3ac6fc0e0f7ae42eaf77091eb7ffd8cfa44f1ffe56f57220aa953bd2"
+      },
+      {
+        "datei": "buecher/kraeftespiel-640.webp",
+        "breite": 640,
+        "hoehe": 905,
+        "sha256": "9975d2fded88785600f186af63318996733908557d6dee712a29084a98f150ed"
       }
     ],
     "llms-in-der-praxis": [
