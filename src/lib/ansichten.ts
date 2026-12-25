@@ -1,5 +1,5 @@
 import { BREITEN, groesste, srcset, type Bild, type Bildbestand, type Szenenbild } from "./bilder/modell";
-import { KONTO } from "./projekte/lesen";
+import { KONTO } from "./konto";
 import type { Buch, GrossesProjekt, Handlung, Sammlung } from "./projekte/modell";
 import { projektpfad } from "./sprache/adressen";
 import type { Sprache } from "./sprache/sprachen";

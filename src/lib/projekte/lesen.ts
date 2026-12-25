@@ -1,5 +1,6 @@
 import { parse } from "smol-toml";
 import { z } from "zod";
+import { KONTO } from "../konto";
 import { istSymbol } from "../symbole";
 import { HANDLUNGEN, type Buch, type GrossesProjekt, type Gruppe, type KleinesProjekt, type Sammlung } from "./modell";
 
@@ -8,7 +9,6 @@ import { HANDLUNGEN, type Buch, type GrossesProjekt, type Gruppe, type KleinesPr
  * Für diese Seite zählen nur Projekte mit einem Abschnitt [gruppe.projekt.seite], alle anderen bleiben unsichtbar.
  * Fehlt eine Angabe oder eine Übersetzung, bricht der Bau mit einer Meldung ab, die alle Lücken nennt.
  */
-export const KONTO = "https://github.com/HalloWelt42";
 
 const wort = z.string().trim().min(1);
 const zweisprachig = z.strictObject({ de: wort, en: wort });

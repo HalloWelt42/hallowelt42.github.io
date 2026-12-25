@@ -38,6 +38,10 @@ export interface Texte {
   readonly fehlt: string;
   readonly fehltSatz: string;
   readonly zurStartseite: string;
+  /** Zeile unter dem goldenen Stern */
+  readonly sterne: string;
+  /** Ganzer Satz zum goldenen Stern, für Vorleseprogramme */
+  readonly sterneSatz: (zahl: string) => string;
 }
 
 export const TEXTE: Readonly<Record<Sprache, Texte>> = {
@@ -77,6 +81,8 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     fehlt: "Hier ist nichts",
     fehltSatz: "Diese Seite gibt es nicht oder nicht mehr.",
     zurStartseite: "Zur Startseite",
+    sterne: "Sterne auf GitHub",
+    sterneSatz: (zahl) => `${zahl} Sterne auf GitHub für alle Projekte zusammen`,
   },
   en: {
     sprachname: "English",
@@ -114,5 +120,7 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     fehlt: "Nothing here",
     fehltSatz: "This page doesn't exist, or not any more.",
     zurStartseite: "Go to the home page",
+    sterne: "Stars on GitHub",
+    sterneSatz: (zahl) => `${zahl} stars on GitHub for all projects combined`,
   },
 };

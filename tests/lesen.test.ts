@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { DatenFehler, KONTO, sammlungLesen } from "../src/lib/projekte/lesen";
+import { KONTO } from "../src/lib/konto";
+import { DatenFehler, sammlungLesen } from "../src/lib/projekte/lesen";
 
 const DATEN = readFileSync(new URL("./daten/projekte.toml", import.meta.url), "utf8");
 
