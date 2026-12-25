@@ -52,8 +52,11 @@
 
   --schirm-rahmen: 0 0 0 1px #000, 0 0 0 6px #191b1e, 0 0 0 7px rgba(255, 255, 255, 0.1), 0 18px 34px -10px rgba(0, 0, 0, 0.85);
   --schirm-rahmen-schmal: 0 0 0 1px #000, 0 1px 0 1px rgba(255, 255, 255, 0.08);
-  --buch-ruecken: inset 1px 0 0 rgba(255, 255, 255, 0.18), inset 7px 0 6px -4px rgba(0, 0, 0, 0.45);
-  --buch-schatten: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 16px 26px -10px rgba(0, 0, 0, 0.85);
+  /* Bücher: Licht auf Rücken und Knick, Schimmer über dem Einband, Schnitt des Seitenblocks */
+  --buch-falz: linear-gradient(90deg, rgba(0, 0, 0, 0.38), rgba(255, 255, 255, 0.28) 2.2%, rgba(0, 0, 0, 0.05) 4%, rgba(0, 0, 0, 0.2) 6.4%, rgba(255, 255, 255, 0.1) 8.4%, transparent 14%);
+  --buch-licht: linear-gradient(118deg, rgba(255, 255, 255, 0.2), transparent 34%, transparent 80%, rgba(0, 0, 0, 0.14));
+  --buch-kante: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
+  --buch-papier: linear-gradient(90deg, #cfc4ac, #efe7d4 45%, #d6ccb6);
   --schirm-glanz: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 32%, transparent 32.4%);
 
   /* Umlaufender Glanz der Tasten: ein weißes Licht mit Schweif */

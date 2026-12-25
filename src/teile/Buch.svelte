@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { Buchkarte } from "../lib/ansichten";
-  import { BREITEN, groesste, srcset } from "../lib/bilder/modell";
   import type { Texte } from "../lib/sprache/texte";
-  import Glas from "./Glas.svelte";
   import Buchteile from "./Buchteile.svelte";
+  import Einband from "./Einband.svelte";
+  import Glas from "./Glas.svelte";
   import Taste from "./Taste.svelte";
 
   /** Ein Buch im Regal mit Titelbild, Lesen und Herunterladen. Gibt es auch ein EPUB, lädt je eine Taste das Format. Ein Buch in Arbeit hat noch keine Tasten. */
@@ -14,11 +14,10 @@
     breit?: boolean;
   }
   let { buch, t, breit = false }: Props = $props();
-  const titelbild = $derived(groesste(buch.bild));
 </script>
 
 <Glas als="article" class={["buch", { breit }]}>
-  <div class="einband"><img src={titelbild.quelle} srcset={srcset(buch.bild)} sizes={BREITEN.buch} width={titelbild.breite} height={titelbild.hoehe} alt="" loading="lazy" decoding="async" /></div>
+  <Einband bild={buch.bild} seiten={buch.ausgabe?.seiten} />
   <div class="worte">
     <h2 lang="de">{buch.titel}</h2>
     <p class="satz">{buch.satz}</p>
@@ -43,9 +42,6 @@
 
 <style>
   :global(.buch) { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.1rem; height: 100%; min-width: 0; padding: 0.9rem; }
-  .einband { position: relative; align-self: start; width: 100%; aspect-ratio: 0.707; overflow: hidden; border-radius: 2px 4px 4px 2px; box-shadow: var(--buch-schatten); }
-  .einband::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--buch-ruecken); }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .worte { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; }
   h2 { font-size: 1.25rem; hyphens: manual; }
   .satz, .seiten { margin-top: 0.35rem; color: var(--text-leise); font-size: 1rem; line-height: 1.4; }
@@ -77,7 +73,7 @@
   /* Regal: Titelbild oben, Text darunter; das erste Buch liegt breit */
   @media (min-width: 92rem) {
     :global(.buch:not(.breit)) { grid-template: auto 1fr / minmax(0, 1fr); gap: 1.25rem; }
-    :global(.buch:not(.breit)) .einband { width: 13rem; max-width: 100%; justify-self: center; }
+    :global(.buch:not(.breit) .einband) { width: 13rem; max-width: 100%; justify-self: center; }
     :global(.buch.breit) { grid-template-columns: minmax(0, 16.5rem) minmax(13rem, 1fr); gap: 2rem; padding: 1.75rem; }
     :global(.buch.breit) h2 { font-size: 2.1rem; }
     :global(.buch.breit) .satz { margin-top: 0.6rem; font-size: 1.125rem; }
