@@ -8,6 +8,7 @@
   import { TEXTE } from "../../lib/sprache/texte";
   import { wischen } from "../../lib/wischen";
   import Glas from "../../teile/Glas.svelte";
+  import Goldstern from "../../teile/Goldstern.svelte";
   import Leiste from "../../teile/Leiste.svelte";
   import Punkte from "../../teile/Punkte.svelte";
   import Seitenkopf from "../../teile/Seitenkopf.svelte";
@@ -63,6 +64,7 @@
   <Seitenkopf titel={t.startTitel} beschreibung={t.startBeschreibung} szene={data.projekte[0]?.szene ?? projekt.szene} />
   <Szene bild={projekt.szene} schleier="schau" {bewegung} />
   <div class="start">
+    <div class="stern-platz"><Goldstern sterne={data.sterne} {t} sprache={data.sprache} /></div>
     <div class="buehne" bind:this={buehne} {@attach wischen((richtung) => waehlen(stelle + richtung))}>
       <Glas als="section" class="tafel" aria-live="polite">
         <p class="gruppe">{projekt.gruppe.titel}</p>
@@ -80,7 +82,7 @@
 {/if}
 
 <style>
-  .start { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 1.5rem; }
+  .start { position: relative; display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 1.5rem; }
   .buehne { display: grid; align-items: center; touch-action: pan-y; }
   .buehne :global(.tafel) { width: min(100%, 35rem); padding: 2.5rem; container-type: inline-size; }
   .gruppe { color: var(--akzent); font-weight: 600; }
@@ -89,6 +91,8 @@
   .satz { min-height: 2lh; font-size: 1.375rem; line-height: 1.45; }
   .tasten { display: flex; gap: 0.625rem; margin-top: 1.25rem; }
   .punkte-platz { display: none; }
+  /* Rechts oben, bündig mit den Tasten im Kopf */
+  .stern-platz { position: absolute; top: 0; right: 0; }
 
   @media (max-width: 47.99rem) {
     .start { grid-template-rows: 1fr; }
@@ -101,5 +105,10 @@
     .tasten > :global(*) { flex: 1 1 0; padding-inline: 0.5rem; }
     .punkte-platz { display: block; margin-top: 0.35rem; }
     .leiste-platz { display: none; }
+  }
+  /* Telefon quer und kleine Fenster: Die Tafel reicht bis oben, der Stern bekommt eine eigene Zeile darüber */
+  @media (max-height: 30rem), (min-width: 48rem) and (max-width: 63.99rem) and (max-height: 48rem) {
+    .start { grid-template-rows: auto 1fr auto; }
+    .stern-platz { position: static; justify-self: end; }
   }
 </style>
