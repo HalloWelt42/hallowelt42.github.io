@@ -10,7 +10,6 @@
   import Glas from "../../teile/Glas.svelte";
   import Leiste from "../../teile/Leiste.svelte";
   import Punkte from "../../teile/Punkte.svelte";
-  import Goldstern from "../../teile/Goldstern.svelte";
   import Seitenkopf from "../../teile/Seitenkopf.svelte";
   import Szene from "../../teile/Szene.svelte";
   import Taste from "../../teile/Taste.svelte";
@@ -76,13 +75,12 @@
         <div class="punkte-platz"><Punkte projekte={data.projekte} {stelle} {waehlen} text={t.auswahl} /></div>
       </Glas>
     </div>
-    <div class="stern-platz"><Goldstern sterne={data.sterne} {t} sprache={data.sprache} /></div>
     <div class="leiste-platz" bind:this={leistenplatz}><Leiste projekte={data.projekte} {stelle} {waehlen} {t} /></div>
   </div>
 {/if}
 
 <style>
-  .start { position: relative; display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 1.5rem; }
+  .start { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 1.5rem; }
   .buehne { display: grid; align-items: center; touch-action: pan-y; }
   .buehne :global(.tafel) { width: min(100%, 35rem); padding: 2.5rem; container-type: inline-size; }
   .gruppe { color: var(--akzent); font-weight: 600; }
@@ -91,8 +89,6 @@
   .satz { min-height: 2lh; font-size: 1.375rem; line-height: 1.45; }
   .tasten { display: flex; gap: 0.625rem; margin-top: 1.25rem; }
   .punkte-platz { display: none; }
-  /* Rechts oben im freien Himmel des Motivs, bündig mit den Tasten im Kopf */
-  .stern-platz { position: absolute; top: 0; right: 0; }
 
   @media (max-width: 47.99rem) {
     .start { grid-template-rows: 1fr; }
