@@ -2,6 +2,7 @@
   import { prefersReducedMotion } from "svelte/motion";
   import { MediaQuery } from "svelte/reactivity";
   import { szeneLaden } from "../lib/bilder/laden";
+  import { mattscheibe } from "../lib/bilder/mattscheibe.svelte";
   import type { Szenenbild } from "../lib/bilder/modell";
   import type { Rechteck, Spiel } from "../lib/effekte/modell";
   import Motiv from "./Motiv.svelte";
@@ -49,12 +50,28 @@
     const lage = ebene?.querySelector<HTMLElement>(".lage");
     return { breite: lage?.offsetWidth ?? 0, hoehe: lage?.offsetHeight ?? 0 };
   };
+
+  /** Im Hochformat am Telefon läuft das Motiv nach unten aus, dort bleibt das Glas beim Filter */
+  const auslaufend = new MediaQuery("(max-width: 47.99rem) and (orientation: portrait)", true);
+  const ruht = $derived(schleier === "lesen" && !bewegung && !auslaufend.current);
+  let fenster = $state({ breite: 0, hoehe: 0 });
+  /** Zählt mit, weil der Browser beim Drehen des Geräts ein anderes Bild nachlädt */
+  let geladen = $state(0);
+  const ich = {};
+  $effect(() => {
+    void [gezeigt, geladen, fenster.breite, fenster.hoehe];
+    // Beim Überblenden steht das neue Motiv hinter dem alten im Dokument
+    const motiv = [...(ebene?.querySelectorAll<HTMLImageElement>(".lage img") ?? [])].at(-1);
+    if (ruht && motiv) void mattscheibe.rechnen(ich, motiv);
+    else mattscheibe.loesen(ich);
+  });
+  $effect(() => () => mattscheibe.loesen(ich));
 </script>
 
-<svelte:window onpointermove={folgen} />
+<svelte:window onpointermove={folgen} bind:innerWidth={fenster.breite} bind:innerHeight={fenster.hoehe} />
 
 <div class={["szene", schleier]}>
-  <div class={["ebene", { wandert }]} bind:this={ebene} style:--x={abstand.x} style:--y={abstand.y}>
+  <div class={["ebene", { wandert }]} bind:this={ebene} style:--x={abstand.x} style:--y={abstand.y} onloadcapture={() => geladen++}>
     {#key gezeigt.bild.motiv[0].quelle}
       <div class="lage" in:weich out:stehen><Motiv bilder={gezeigt.bild} sofort /></div>
     {/key}
