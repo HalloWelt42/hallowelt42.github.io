@@ -3,6 +3,7 @@
   import { BREITEN } from "../../../../lib/bilder/modell";
   import { EFFEKTE } from "../../../../lib/effekte/projekte";
   import { TEXTE } from "../../../../lib/sprache/texte";
+  import Buch from "../../../../teile/Buch.svelte";
   import Glas from "../../../../teile/Glas.svelte";
   import Schirm from "../../../../teile/Schirm.svelte";
   import Seitenkopf from "../../../../teile/Seitenkopf.svelte";
@@ -61,6 +62,13 @@
   {#each projekt.videos as video (video.youtube)}
     <div class="ganz"><Video youtube={video.youtube} titel={video.titel} szene={projekt.szene} {t} /></div>
   {/each}
+
+  {#if projekt.buecher.length}
+    <section class="ganz">
+      <h2>{t.buecherDazu}</h2>
+      <div class="buecher">{#each projekt.buecher as buch (buch.kennung)}<Buch {buch} {t} breit />{/each}</div>
+    </section>
+  {/if}
 </div>
 
 <style>
@@ -78,7 +86,10 @@
   .staerke h2 { font-size: 1.25rem; }
   .staerke p { margin-top: 0.2rem; color: var(--text-leise); }
 
+  .buecher { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 0.9rem; }
+
   @media (min-width: 48rem) {
+    .buecher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .projekt :global(.vorstellung) { grid-template-columns: minmax(0, 1fr) 14rem; gap: 2.5rem; }
   }
   @media (min-width: 70rem) {

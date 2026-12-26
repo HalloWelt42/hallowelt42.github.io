@@ -79,6 +79,8 @@ export interface Buch {
   /** Adresse des Repos mit Quelltexten zum Buch */
   readonly begleitmaterial?: string;
   readonly teile?: readonly Buchteil[];
+  /** Kennung des großen Projekts, zu dem das Buch gehört: Dessen Seite zeigt es auch */
+  readonly projekt?: string;
 }
 
 /** Alles, was die Seite über Projekte und Bücher weiß, in der Reihenfolge der Anzeige. */

@@ -72,6 +72,13 @@ test("Bücher bringen Seiten und den Link zum Begleitmaterial mit", () => {
   ]);
 });
 
+test("ein Buch gehört zu einem Projekt mit eigener Seite", () => {
+  const { grosse } = sammlungLesen(DATEN);
+  const mit = (projekt: string) => `seiten = 120\nprojekt = "${projekt}"`;
+  expect(sammlungLesen(DATEN.replace("seiten = 120", mit(grosse[0]?.kennung ?? ""))).buecher[0]?.projekt).toBe(grosse[0]?.kennung);
+  expect(befunde("seiten = 120", mit("gibt-es-nicht")).join()).toContain("hat keine eigene Seite");
+});
+
 test("ein Buch in Arbeit hat keine Seitenzahl", () => {
   const [buch] = sammlungLesen(DATEN.replace("seiten = 120", "in_arbeit = true")).buecher;
   expect(buch).not.toHaveProperty("seiten");

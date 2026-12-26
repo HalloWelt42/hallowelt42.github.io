@@ -32,7 +32,7 @@ const seite = z.discriminatedUnion("art", [
 
 const buchteil = z.strictObject({ kennung, titel: zweisprachig, seiten: z.int().positive() });
 const buch = z
-  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional(), teile: z.array(buchteil).min(1).optional() })
+  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional(), teile: z.array(buchteil).min(1).optional(), projekt: kennung.optional() })
   .refine((b) => (b.seiten === undefined) === (b.in_arbeit === true), "braucht entweder seiten oder in_arbeit = true")
   .refine((b) => !(b.in_arbeit && b.epub), "ein Buch in Arbeit hat noch kein EPUB")
   .refine((b) => !(b.in_arbeit && b.teile), "ein Buch in Arbeit hat noch keine Teile");
@@ -81,7 +81,7 @@ const gross = (e: Eintrag): GrossesProjekt | undefined =>
 const klein = (e: Eintrag): KleinesProjekt | undefined =>
   e.seite?.art === "klein" ? { ...grundlage(e), ...e.seite } : undefined;
 
-const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial, teile }: z.infer<typeof buch>): Buch => ({
+const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial, teile, projekt }: z.infer<typeof buch>): Buch => ({
   kennung,
   titel,
   untertitel,
@@ -91,6 +91,7 @@ const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begl
   satz,
   ...(begleitmaterial ? { begleitmaterial: `${KONTO}/${begleitmaterial}` } : {}),
   ...(teile ? { teile } : {}),
+  ...(projekt ? { projekt } : {}),
 });
 
 /** Prüfungen, die mehrere Einträge betreffen. */
@@ -103,6 +104,7 @@ function zusammenhaenge(gruppen: Gruppe[], grosse: GrossesProjekt[], kleine: Kle
     ...doppelte(buecher.flatMap((b) => [b.kennung, ...(b.teile ?? []).map((teil) => teil.kennung)])).map((k) => `Buch "${k}" steht mehrfach da`),
     ...doppelte(grosse.map((p) => p.platz)).map((n) => `Platz ${n} ist mehrfach vergeben`),
     ...alle.filter((p) => !bekannt.has(p.gruppe)).map((p) => `${p.name}: Gruppe "${p.gruppe}" gibt es nicht`),
+    ...buecher.filter((b) => b.projekt && !grosse.some((p) => p.kennung === b.projekt)).map((b) => `Buch "${b.kennung}": Projekt "${b.projekt}" hat keine eigene Seite`),
   ];
 }
 

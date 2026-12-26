@@ -14,6 +14,7 @@ export interface Texte {
   readonly startBeschreibung: string;
   readonly projekteSatz: string;
   readonly buecherSatz: string;
+  readonly buecherDazu: string;
   readonly ausserdem: string;
   readonly alles: string;
   readonly mehr: string;
@@ -61,6 +62,7 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     startBeschreibung: "Spiele, Werkzeuge und Bücher von HalloWelt42. Vieles davon läuft gleich hier im Browser.",
     projekteSatz: "Software, die ich selbst gern benutze. Vieles davon läuft gleich hier im Browser.",
     buecherSatz: "Ganze Bücher, frei zu lesen und zu laden, nur nicht für kommerzielle Zwecke.",
+    buecherDazu: "Bücher dazu",
     ausserdem: "Außerdem dabei",
     alles: "Alles",
     mehr: "Mehr",
@@ -104,6 +106,7 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     startBeschreibung: "Games, tools and books by HalloWelt42. Many of them run right here in your browser.",
     projekteSatz: "Software I enjoy using myself. Much of it runs right here in your browser.",
     buecherSatz: "Complete books in German, free to read and download for non-commercial use.",
+    buecherDazu: "Books in German",
     ausserdem: "Also here",
     alles: "All",
     mehr: "More",

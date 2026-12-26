@@ -35,6 +35,8 @@ export interface Projektseite extends Schaustueck {
   readonly staerken: readonly { readonly symbol: Symbolname; readonly titel: string; readonly text: string }[];
   readonly videos: readonly { readonly youtube: string; readonly titel: string }[];
   readonly fotos: readonly { readonly alt: string; readonly bild: Bild }[];
+  /** Bücher zu diesem Projekt */
+  readonly buecher: readonly Buchkarte[];
 }
 
 export interface Kleinkarte {
@@ -85,6 +87,16 @@ const ausgabe = (kennung: string, seiten: number, epub = false): Ausgabe => ({ s
 export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestand: Bildbestand, sprache: Sprache) {
   const gruppe = (kennung: string): Gruppentitel => ({ kennung, titel: gruppen.find((g) => g.kennung === kennung)?.titel[sprache] ?? "" });
 
+  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial, teile }: Buch): Buchkarte => ({
+    kennung,
+    titel,
+    satz: satz[sprache],
+    ...(anzahl ? { ausgabe: { ...ausgabe(kennung, anzahl, epub), ...(auflage ? { auflage } : {}) } } : {}),
+    ...(teile ? { teile: teile.map((teil) => ({ kennung: teil.kennung, titel: teil.titel[sprache], ...ausgabe(teil.kennung, teil.seiten, epub) })) } : {}),
+    ...(begleitmaterial ? { begleitmaterial } : {}),
+    bild: finden(bestand.buecher, kennung),
+  });
+
   const projektseite = (p: GrossesProjekt): Projektseite => {
     const bilder = finden(bestand.projekte, p.kennung);
     const repo = `${KONTO}/${p.repo}`;
@@ -103,18 +115,10 @@ export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestan
       staerken: p.staerken.map((s) => ({ symbol: s.symbol, titel: s.titel[sprache], text: s.text[sprache] })),
       videos: p.videos.map((v) => ({ youtube: v.youtube, titel: v.titel[sprache] })),
       fotos: bilder.fotos.map((f) => ({ alt: f.alt[sprache], bild: f.bild[sprache] })),
+      buecher: buecher.filter((b) => b.projekt === p.kennung).map(buchkarte),
     };
   };
   const seiten = grosse.map(projektseite);
-  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial, teile }: Buch): Buchkarte => ({
-    kennung,
-    titel,
-    satz: satz[sprache],
-    ...(anzahl ? { ausgabe: { ...ausgabe(kennung, anzahl, epub), ...(auflage ? { auflage } : {}) } } : {}),
-    ...(teile ? { teile: teile.map((teil) => ({ kennung: teil.kennung, titel: teil.titel[sprache], ...ausgabe(teil.kennung, teil.seiten, epub) })) } : {}),
-    ...(begleitmaterial ? { begleitmaterial } : {}),
-    bild: finden(bestand.buecher, kennung),
-  });
 
   return {
     szene: (kennung: string): Szenenbild => finden(bestand.szenen, kennung),

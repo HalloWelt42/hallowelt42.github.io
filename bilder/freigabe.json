@@ -1499,6 +1499,20 @@
         "hoehe": 905,
         "sha256": "deb84baa9fb26688a1dd795c6e1e61ad6c5f8cab645d0dbb86248d514b7c3423"
       }
+    ],
+    "malen-und-konstruieren": [
+      {
+        "datei": "buecher/malen-und-konstruieren-240.webp",
+        "breite": 240,
+        "hoehe": 339,
+        "sha256": "6ccfa68032dded9b8493ff92c8412406016e68a1b320920b323b499f34bbbe62"
+      },
+      {
+        "datei": "buecher/malen-und-konstruieren-640.webp",
+        "breite": 640,
+        "hoehe": 905,
+        "sha256": "1998851a5a85adc2b4b52edf17cf8d13d27f0abcd059b4dc8b5d7b577937a13f"
+      }
     ]
   }
 }
