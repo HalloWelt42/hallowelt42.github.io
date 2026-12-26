@@ -46,7 +46,8 @@
   stop:last-child { stop-color: var(--gold-tief); }
   b, span { background: var(--silber) text; color: transparent; }
   b { font-size: 1.75rem; }
-  span { font-size: 1.0625rem; }
+  /* Mit --stern-text bricht der Text in dieser Breite um, sonst steht er in einer Zeile */
+  span { width: var(--stern-text, auto); font-size: 1.0625rem; line-height: 1.15; text-wrap: var(--stern-umbruch, nowrap); }
   a:focus-visible :is(b, span) { background: var(--akzent) text; }
   @media (hover: hover) { a:hover :is(b, span) { background: #fff text; } }
   @media (max-width: 47.99rem) {
@@ -54,7 +55,5 @@
     b { font-size: 1.3rem; }
     span { font-size: 0.95rem; }
   }
-  /* Ganz schmale Telefone: Der Text bricht um, sonst schiebt er den Stern aus dem Bild */
-  @media (max-width: 23rem) { span { width: 8.5rem; line-height: 1.15; white-space: normal; } }
   @media (forced-colors: active) { b, span { background: none; color: LinkText; } }
 </style>

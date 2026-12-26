@@ -106,15 +106,16 @@
     .tasten > :global(*) { flex: 1 1 0; padding-inline: 0.5rem; }
     .punkte-platz { display: block; margin-top: 0.35rem; }
     .leiste-platz { display: none; }
-    .stern-platz { --muenze: 7rem; }
+    .stern-platz { --muenze: 8.75rem; }
   }
-  /* Kleine Telefone: Über der Tafel ist nur Platz für eine Zeile, die Münze rückt klein neben den Stern */
-  @media (max-width: 47.99rem) and (max-height: 43rem) {
-    .stern-platz { --muenze: 2.75rem; grid-auto-flow: column; align-items: center; }
+  /* Niedriges Fenster am Telefon, auch durch die Leisten des Browsers: Die Münze steht neben dem Stern und füllt die Höhe über der Tafel */
+  @media (max-width: 47.99rem) and (max-height: 45rem) {
+    .stern-platz { --muenze: clamp(2.25rem, min(100svh - 32.5rem, 100vw - 15.5rem), 7.75rem); --stern-text: 7.75rem; --stern-umbruch: balance; grid-auto-flow: column; align-items: center; gap: 0.75rem; }
   }
+  @media (max-width: 47.99rem) and (max-height: 37rem) { .stern-platz { --stern-text: 8.75rem; } }
   /* Telefon quer und kleine Fenster: Die Tafel reicht bis oben, der Stern bekommt eine eigene Zeile darüber */
   @media (max-height: 30rem), (min-width: 48rem) and (max-width: 63.99rem) and (max-height: 48rem) {
     .start { grid-template-rows: auto 1fr auto; }
-    .stern-platz { --muenze: 2.75rem; position: static; justify-self: end; grid-auto-flow: column; align-items: center; }
+    .stern-platz { --muenze: 2.75rem; --stern-text: auto; --stern-umbruch: nowrap; position: static; justify-self: end; grid-auto-flow: column; align-items: center; }
   }
 </style>
