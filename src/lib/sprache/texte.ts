@@ -40,6 +40,12 @@ export interface Texte {
   readonly zurStartseite: string;
   /** Neben Stern und Zahl */
   readonly sterne: string;
+  /** Münze mit dem QR-Code: Taste, Bildbeschreibung und der Satz unter der großen */
+  readonly muenze: string;
+  readonly muenzeBild: string;
+  readonly muenzeSatz: string;
+  readonly schliessen: string;
+  readonly kaffee: string;
 }
 
 export const TEXTE: Readonly<Record<Sprache, Texte>> = {
@@ -80,6 +86,11 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     fehltSatz: "Diese Seite gibt es nicht oder nicht mehr.",
     zurStartseite: "Zur Startseite",
     sterne: "Sterne insgesamt auf GitHub",
+    muenze: "QR-Code zum Teilen groß zeigen",
+    muenzeBild: "QR-Code zu hallowelt42.github.io als goldene Münze",
+    muenzeSatz: "Scannen und weitersagen",
+    schliessen: "Schließen",
+    kaffee: "Einen Kaffee spendieren",
   },
   en: {
     sprachname: "English",
@@ -118,5 +129,10 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     fehltSatz: "This page doesn't exist, or not any more.",
     zurStartseite: "Go to the home page",
     sterne: "stars in total on GitHub",
+    muenze: "Show QR code for sharing",
+    muenzeBild: "QR code for hallowelt42.github.io as a gold coin",
+    muenzeSatz: "Scan it and pass it on",
+    schliessen: "Close",
+    kaffee: "Buy me a coffee",
   },
 };

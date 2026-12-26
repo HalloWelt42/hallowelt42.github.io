@@ -14,6 +14,7 @@
   import Seitenkopf from "../../teile/Seitenkopf.svelte";
   import Szene from "../../teile/Szene.svelte";
   import Taste from "../../teile/Taste.svelte";
+  import Teilmuenze from "../../teile/Teilmuenze.svelte";
 
   /** Schaufenster: Das gewählte Projekt füllt den Bildschirm. Gewechselt wird nur von Hand, die Wahl steht in der Adresse. */
   let { data } = $props();
@@ -64,7 +65,7 @@
   <Seitenkopf titel={t.startTitel} beschreibung={t.startBeschreibung} szene={data.projekte[0]?.szene ?? projekt.szene} />
   <Szene bild={projekt.szene} schleier="schau" {bewegung} />
   <div class="start">
-    <div class="stern-platz"><Goldstern sterne={data.sterne} {t} sprache={data.sprache} /></div>
+    <div class="stern-platz"><Goldstern sterne={data.sterne} {t} sprache={data.sprache} /><Teilmuenze {t} /></div>
     <div class="buehne" bind:this={buehne} {@attach wischen((richtung) => waehlen(stelle + richtung))}>
       <Glas als="section" class="tafel" aria-live="polite">
         <p class="gruppe">{projekt.gruppe.titel}</p>
@@ -92,7 +93,7 @@
   .tasten { display: flex; gap: 0.625rem; margin-top: 1.25rem; }
   .punkte-platz { display: none; }
   /* Rechts oben, bündig mit den Tasten im Kopf */
-  .stern-platz { position: absolute; top: 0; right: 0; }
+  .stern-platz { position: absolute; top: 0; right: 0; z-index: 1; display: grid; justify-items: end; gap: 1.1rem; }
 
   @media (max-width: 47.99rem) {
     .start { grid-template-rows: 1fr; }
@@ -105,10 +106,15 @@
     .tasten > :global(*) { flex: 1 1 0; padding-inline: 0.5rem; }
     .punkte-platz { display: block; margin-top: 0.35rem; }
     .leiste-platz { display: none; }
+    .stern-platz { --muenze: 7rem; }
+  }
+  /* Kleine Telefone: Über der Tafel ist nur Platz für eine Zeile, die Münze rückt klein neben den Stern */
+  @media (max-width: 47.99rem) and (max-height: 43rem) {
+    .stern-platz { --muenze: 2.75rem; grid-auto-flow: column; align-items: center; }
   }
   /* Telefon quer und kleine Fenster: Die Tafel reicht bis oben, der Stern bekommt eine eigene Zeile darüber */
   @media (max-height: 30rem), (min-width: 48rem) and (max-width: 63.99rem) and (max-height: 48rem) {
     .start { grid-template-rows: auto 1fr auto; }
-    .stern-platz { position: static; justify-self: end; }
+    .stern-platz { --muenze: 2.75rem; position: static; justify-self: end; grid-auto-flow: column; align-items: center; }
   }
 </style>

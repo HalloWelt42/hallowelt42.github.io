@@ -54,5 +54,7 @@
     b { font-size: 1.3rem; }
     span { font-size: 0.95rem; }
   }
+  /* Ganz schmale Telefone: Der Text bricht um, sonst schiebt er den Stern aus dem Bild */
+  @media (max-width: 23rem) { span { width: 8.5rem; line-height: 1.15; white-space: normal; } }
   @media (forced-colors: active) { b, span { background: none; color: LinkText; } }
 </style>

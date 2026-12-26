@@ -3,6 +3,7 @@
   import { wurfBeimKlick } from "../lib/effekte/werfen";
   import { tastenklang } from "../lib/klang/tastenklang";
   import type { Symbolname } from "../lib/symbole";
+  import Tasse from "./Tasse.svelte";
   import Zeichen from "./Zeichen.svelte";
   import Umlauf from "./Umlauf.svelte";
 
@@ -17,6 +18,8 @@
     /** Symbol über dem Text, für die Leiste am Telefon */
     gestapelt?: boolean;
     haupt?: boolean;
+    /** orange Taste mit der Kaffeetasse */
+    kaffee?: boolean;
     /** gewählt in einer Reihe von Tasten; ohne Angabe ist die Taste keine Wahl */
     gewaehlt?: boolean;
     ziel?: string;
@@ -28,10 +31,10 @@
     /** Effekt beim Klick, passend zum Projekt der Taste */
     wurf?: Wurf;
   }
-  let { text, symbol, nurSymbol = false, kurz, gestapelt = false, haupt = false, gewaehlt, ziel, zielsprache, datei = false, klick, wurf }: Props = $props();
+  let { text, symbol, nurSymbol = false, kurz, gestapelt = false, haupt = false, kaffee = false, gewaehlt, ziel, zielsprache, datei = false, klick, wurf }: Props = $props();
 
-  const klassen = $derived(["taste", { haupt, gewaehlt, gestapelt, "nur-symbol": nurSymbol || kurz !== undefined }]);
-  const name = $derived(nurSymbol || kurz !== undefined ? text : undefined);
+  const klassen = $derived(["taste", { haupt, kaffee, gewaehlt, gestapelt, "nur-symbol": nurSymbol || kaffee || kurz !== undefined }]);
+  const name = $derived(nurSymbol || kaffee || kurz !== undefined ? text : undefined);
   /** Fremde Seiten und Dateien gehören nicht zum Bau und nicht in die Vorschau des Links */
   const auswaerts = $derived(ziel !== undefined && (datei || /^https?:|\.pdf$/.test(ziel)));
 
@@ -44,7 +47,7 @@
 {#snippet inhalt()}
   <Umlauf />
   {#if symbol}<Zeichen name={symbol} />{/if}
-  {#if !nurSymbol}<span class="text">{kurz ?? text}</span>{/if}
+  {#if kaffee}<Tasse />{:else if !nurSymbol}<span class="text">{kurz ?? text}</span>{/if}
 {/snippet}
 
 {#if ziel !== undefined}
@@ -93,6 +96,8 @@
     --umlauf-lauf: running;
   }
 
+  .kaffee { background: var(--kaffee), var(--flaeche); box-shadow: var(--haupt-schatten); color: #fff; --flaeche: var(--kaffee-farbe); }
+
   /* Gewählt: hellere Fläche und das kleine Tastenlicht in der Kappe */
   .gewaehlt { --flaeche: var(--kappe-gewaehlt); color: var(--text); }
   .gewaehlt > :global(svg) { color: var(--akzent); }
@@ -110,10 +115,12 @@
 
   @media (hover: hover) {
     .taste:hover { --umlauf-an: 1; --umlauf-lauf: running; }
+    .kaffee:hover { --flaeche: var(--kaffee-hell); }
   }
   /* Tastaturwahl: Fläche und Schrift werden heller, dazu läuft das Licht */
   .taste:focus-visible { outline: none; --flaeche: var(--kappe-hell); color: #fff; --umlauf-an: 1; --umlauf-lauf: running; }
   .haupt:focus-visible { --flaeche: var(--haupt-hell); color: #000; }
+  .kaffee:focus-visible { --flaeche: var(--kaffee-hell); }
   .taste:active { translate: 0 2px; box-shadow: var(--kappe-gedrueckt); }
   @media (forced-colors: active) { .taste:focus-visible { outline: 2px solid; } }
 </style>

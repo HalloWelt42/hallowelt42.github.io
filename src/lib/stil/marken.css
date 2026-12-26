@@ -50,6 +50,11 @@
   --haupt-schrift: #221503;
   --haupt-schatten: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(90, 45, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 3px 6px -1px rgba(0, 0, 0, 0.55);
 
+  /* Taste mit der Kaffeetasse */
+  --kaffee: linear-gradient(180deg, rgba(255, 200, 120, 0.22), rgba(255, 255, 255, 0) 48%, rgba(110, 30, 0, 0.22));
+  --kaffee-farbe: #ea5a10;
+  --kaffee-hell: #f46a1c;
+
   --schirm-rahmen: 0 0 0 1px #000, 0 0 0 6px #191b1e, 0 0 0 7px rgba(255, 255, 255, 0.1), 0 18px 34px -10px rgba(0, 0, 0, 0.85);
   --schirm-rahmen-schmal: 0 0 0 1px #000, 0 1px 0 1px rgba(255, 255, 255, 0.08);
   /* Bücher: Licht auf Rücken und Knick, Schimmer über dem Einband, Schnitt des Seitenblocks */
