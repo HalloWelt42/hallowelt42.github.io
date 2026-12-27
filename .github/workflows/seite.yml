@@ -47,6 +47,14 @@ jobs:
           name: HalloWelt42
           dienst: true
       - run: node werkzeug/sperre.mjs dist
+      # Nicht verlinkte Seite zum Ausprobieren; Ort und Inhalt stehen nur in den Geheimnissen, ohne sie entfällt der Schritt
+      - env:
+          ORT: ${{ secrets.TESTSEITE_ORT }}
+          INHALT: ${{ secrets.TESTSEITE_INHALT }}
+        run: |
+          [ -n "$ORT" ] || exit 0
+          mkdir -p "dist/$ORT"
+          printf '%s' "$INHALT" > "dist/$ORT/index.html"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
