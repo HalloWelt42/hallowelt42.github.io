@@ -40,7 +40,7 @@ jobs:
       # Adresse für Bücher, die über eine Kennung geladen werden
       - run: npm run build
         env:
-          VITE_AUSGABE: ${{ secrets.AUSGABE }}
+          AUSGABE: ${{ secrets.AUSGABE }}
       # Die Bücher liegen als Dateien am Release, nicht in der Versionsgeschichte. Aus der Seite heraus öffnet sie der Browser, statt sie zu laden
       - run: gh release download buecher --repo "$GITHUB_REPOSITORY" --pattern '*.pdf' --pattern '*.epub' --dir dist/buecher
       # Fußzeile, Installation als App und Betrieb ohne Netz
@@ -50,6 +50,8 @@ jobs:
           name: HalloWelt42
           dienst: true
       - run: node werkzeug/sperre.mjs dist
+        env:
+          AUSGABE: ${{ secrets.AUSGABE }}
       # Nicht verlinkte Seite zum Ausprobieren; Ort und Inhalt stehen nur in den Geheimnissen, ohne sie entfällt der Schritt
       - env:
           ORT: ${{ secrets.TESTSEITE_ORT }}

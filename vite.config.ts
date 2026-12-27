@@ -1,7 +1,9 @@
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vitest/config";
+import { randomInt } from "node:crypto";
 import { DOMAIN } from "./src/lib/domain.ts";
+import { alsFolge } from "./src/lib/laden/folge.ts";
 
 export default defineConfig({
   plugins: [sveltekit({
@@ -11,5 +13,6 @@ export default defineConfig({
       inlineStyleThreshold: 40_000,
     }),
   ],
+  define: { __FOLGE__: JSON.stringify(process.env.AUSGABE ? alsFolge(process.env.AUSGABE, randomInt(1, 2 ** 32)) : []) },
   test: { include: ["tests/**/*.test.ts"] },
 });

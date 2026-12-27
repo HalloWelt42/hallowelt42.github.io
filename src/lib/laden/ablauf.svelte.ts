@@ -1,12 +1,13 @@
 import { SvelteMap } from "svelte/reactivity";
 import type { Texte } from "../sprache/texte";
+import { ausFolge } from "./folge";
 import { holen, NichtDa, type Zwischenstand } from "./holen";
 
 /** Alle Downloads der Seite nach ihrer Kennung. Sie laufen weiter, wenn man auf der Seite woanders hingeht. */
 type Stand = Zwischenstand | { readonly art: "fertig"; readonly ganz: number; readonly adresse: string } | { readonly art: "nichtDa" } | { readonly art: "fehler" };
 
 /** Steht nicht im Quelltext, der Bau setzt sie ein. */
-const AUSGABE: string = import.meta.env.VITE_AUSGABE ?? "";
+declare const __FOLGE__: readonly number[];
 
 const staende = new SvelteMap<string, Stand>();
 const laufende = new Map<string, AbortController>();
@@ -29,7 +30,7 @@ export async function druecken(kennung: string, dateiname: string): Promise<void
   if (laufende.size === 1) addEventListener("beforeunload", nachfragen);
   staende.set(kennung, { art: "laedt", da: 0, ganz: 0 });
   try {
-    const blob = await holen(AUSGABE + kennung, (z) => staende.set(kennung, z), abbruch.signal);
+    const blob = await holen(ausFolge(__FOLGE__) + kennung, (z) => staende.set(kennung, z), abbruch.signal);
     fertigeVergessen(); // höchstens ein ganzes Buch bleibt im Speicher
     const adresse = URL.createObjectURL(blob);
     staende.set(kennung, { art: "fertig", ganz: blob.size, adresse });

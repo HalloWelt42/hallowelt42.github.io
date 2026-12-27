@@ -20,6 +20,7 @@ const PRIVAT = {
 const [ordner] = process.argv.slice(2);
 if (!ordner || !existsSync(join(ordner, "index.html"))) throw new Error("Aufruf: node werkzeug/sperre.mjs <Ordner der fertigen Seite>");
 
+const GEHEIM = process.env.AUSGABE ? new URL(process.env.AUSGABE).hostname : "";
 const dateien = readdirSync(ordner, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
 /** @type {Set<string>} */
 const befunde = new Set();
@@ -33,6 +34,7 @@ for (const datei of dateien) {
   if (!TEXTDATEIEN.has(extname(datei))) continue;
   const text = readFileSync(datei, "utf8");
   for (const [art, muster] of Object.entries(PRIVAT)) for (const [fund] of text.matchAll(muster)) befunde.add(`${name}: ${art} ${fund}`);
+  if (GEHEIM && text.includes(GEHEIM)) befunde.add(`${name}: enthält einen Wert, der nicht im Klartext stehen darf`);
   if (extname(datei) !== ".html") continue;
   for (const [, wert] of text.matchAll(/\s(?:href|src|content)="((?:\/|https:\/\/)[^"]+)"/g)) ziele.set(wert.replaceAll("&amp;", "&"), name);
   for (const [, werte] of text.matchAll(/\ssrcset="([^"]+)"/g)) for (const w of werte.replace(/data:\S+/g, "").split(",").filter((w) => /^\s*(?:\/|https:)/.test(w))) ziele.set(w.trim().split(" ")[0], name);
