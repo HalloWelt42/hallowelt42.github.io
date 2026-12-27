@@ -1513,6 +1513,20 @@
         "hoehe": 905,
         "sha256": "1998851a5a85adc2b4b52edf17cf8d13d27f0abcd059b4dc8b5d7b577937a13f"
       }
+    ],
+    "schreiben-und-ordnen": [
+      {
+        "datei": "buecher/schreiben-und-ordnen-240.webp",
+        "breite": 240,
+        "hoehe": 340,
+        "sha256": "5ccfb5c46464067e6647035285b59e917890c9506217db7d622f1ca4867d3652"
+      },
+      {
+        "datei": "buecher/schreiben-und-ordnen-640.webp",
+        "breite": 640,
+        "hoehe": 906,
+        "sha256": "c5a94a49cd42d5204ee61bbabdafb73fd1762bf6f3ec54209b2e9bd917ca97e0"
+      }
     ]
   }
 }
