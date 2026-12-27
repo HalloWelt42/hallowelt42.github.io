@@ -33,7 +33,7 @@ const seite = z.discriminatedUnion("art", [
 const ladekennung = z.string().regex(/^[\w-]{22}$/, "keine Ladekennung").optional();
 const buchteil = z.strictObject({ kennung, titel: zweisprachig, seiten: z.int().positive(), laden: z.strictObject({ pdf: ladekennung, epub: ladekennung }).optional() });
 const buch = z
-  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional(), teile: z.array(buchteil).min(1).optional(), projekt: kennung.optional(), laden: z.strictObject({ pdf: ladekennung, epub: ladekennung, probe: ladekennung }).optional() })
+  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, klappentext: zweisprachig.optional(), begleitmaterial: wort.optional(), teile: z.array(buchteil).min(1).optional(), projekt: kennung.optional(), laden: z.strictObject({ pdf: ladekennung, epub: ladekennung, probe: ladekennung }).optional() })
   .refine((b) => (b.seiten === undefined) === (b.in_arbeit === true), "braucht entweder seiten oder in_arbeit = true")
   .refine((b) => !(b.in_arbeit && b.epub), "ein Buch in Arbeit hat noch kein EPUB")
   .refine((b) => !(b.in_arbeit && b.teile), "ein Buch in Arbeit hat noch keine Teile")
@@ -84,7 +84,7 @@ const gross = (e: Eintrag): GrossesProjekt | undefined =>
 const klein = (e: Eintrag): KleinesProjekt | undefined =>
   e.seite?.art === "klein" ? { ...grundlage(e), ...e.seite } : undefined;
 
-const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial, teile, projekt, laden }: z.infer<typeof buch>): Buch => ({
+const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, klappentext, begleitmaterial, teile, projekt, laden }: z.infer<typeof buch>): Buch => ({
   kennung,
   titel,
   untertitel,
@@ -92,6 +92,7 @@ const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begl
   ...(auflage ? { auflage } : {}),
   ...(epub ? { epub } : {}),
   satz,
+  ...(klappentext ? { klappentext } : {}),
   ...(begleitmaterial ? { begleitmaterial: `${KONTO}/${begleitmaterial}` } : {}),
   ...(teile ? { teile } : {}),
   ...(projekt ? { projekt } : {}),

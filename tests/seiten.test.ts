@@ -52,6 +52,10 @@ test("Texte, Fotos und Adressen kommen in der verlangten Sprache", () => {
   expect(seite?.seite).toMatch(/^\/en\/projekte\//);
 });
 
+test("der Klappentext kommt in Absätzen", () => {
+  expect(ansichten(sammlung, bestand, "en").buecher[0]?.klappentext).toEqual(["First paragraph", "Second paragraph"]);
+});
+
 test("der Vorrat enthält jedes Bild im richtigen Format, das Motiv des ersten Projekts zuerst", () => {
   const { vorrat } = ansichten(sammlung, bestand, "de");
   const hoch = vorrat(true).map((b) => b.src);

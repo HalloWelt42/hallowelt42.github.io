@@ -67,6 +67,7 @@ test("Bücher bringen Seiten und den Link zum Begleitmaterial mit", () => {
       untertitel: "Mit Quelltexten",
       seiten: 120,
       satz: { de: "Ein Satz zum Buch", en: "One sentence about the book" },
+      klappentext: { de: "Erster Absatz\n\nZweiter Absatz", en: "First paragraph\n\nSecond paragraph" },
       begleitmaterial: `${KONTO}/erstes-buch-material`,
     },
   ]);

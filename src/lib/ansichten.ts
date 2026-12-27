@@ -66,7 +66,10 @@ export interface Teilkarte extends Ausgabe {
 export interface Buchkarte {
   readonly kennung: string;
   readonly titel: string;
+  readonly untertitel: string;
   readonly satz: string;
+  /** Absätze */
+  readonly klappentext?: readonly string[];
   /** Fehlt bei einem Buch in Arbeit */
   readonly ausgabe?: Ausgabe & { readonly auflage?: number };
   /** Leseprobe zum ganzen Buch */
@@ -95,10 +98,12 @@ const ausgabe = (kennung: string, seiten: number, epub = false, laden: Ladekennu
 export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestand: Bildbestand, sprache: Sprache) {
   const gruppe = (kennung: string): Gruppentitel => ({ kennung, titel: gruppen.find((g) => g.kennung === kennung)?.titel[sprache] ?? "" });
 
-  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial, teile, laden }: Buch): Buchkarte => ({
+  const buchkarte = ({ kennung, titel, untertitel, satz, klappentext, seiten: anzahl, auflage, epub, begleitmaterial, teile, laden }: Buch): Buchkarte => ({
     kennung,
     titel,
+    untertitel,
     satz: satz[sprache],
+    ...(klappentext ? { klappentext: klappentext[sprache].split(/\n{2,}/) } : {}),
     ...(anzahl ? { ausgabe: { ...ausgabe(kennung, anzahl, epub, laden), ...(auflage ? { auflage } : {}) } } : {}),
     ...(teile ? { teile: teile.map((teil) => ({ kennung: teil.kennung, titel: teil.titel[sprache], ...ausgabe(teil.kennung, teil.seiten, epub, teil.laden) })) } : {}),
     ...(laden?.probe ? { probe: { kennung: laden.probe } } : {}),

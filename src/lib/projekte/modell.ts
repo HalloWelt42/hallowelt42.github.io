@@ -83,6 +83,8 @@ export interface Buch {
   /** Das Buch gibt es zusätzlich als EPUB */
   readonly epub?: true;
   readonly satz: Zweisprachig;
+  /** Worum es geht, in ein paar Absätzen */
+  readonly klappentext?: Zweisprachig;
   /** Adresse des Repos mit Quelltexten zum Buch */
   readonly begleitmaterial?: string;
   readonly teile?: readonly Buchteil[];
