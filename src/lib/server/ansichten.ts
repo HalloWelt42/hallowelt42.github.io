@@ -12,5 +12,9 @@ const befunde = [
 ];
 if (befunde.length) throw new DatenFehler(befunde, "src/lib/effekte/projekte.ts");
 
+// Ohne die Adresse führten die Tasten ins Leere; sie steht nur in den Geheimnissen des Ablaufs
+const ladbar = sammlung.buecher.filter((b) => [b, ...(b.teile ?? [])].some((x) => x.laden)).map((b) => b.kennung);
+if (ladbar.length && !import.meta.env.VITE_AUSGABE) throw new Error(`VITE_AUSGABE fehlt, gebraucht für ${ladbar.join(", ")}`);
+
 /** Fertige Ansichten je Sprache, einmal beim Bau gerechnet. */
 export const ANSICHTEN = { de: ansichten(sammlung, bilder, "de"), en: ansichten(sammlung, bilder, "en") } as const;

@@ -37,7 +37,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check
+      # Adresse für Bücher, die über eine Kennung geladen werden
       - run: npm run build
+        env:
+          VITE_AUSGABE: ${{ secrets.AUSGABE }}
       # Die Bücher liegen als Dateien am Release, nicht in der Versionsgeschichte. Aus der Seite heraus öffnet sie der Browser, statt sie zu laden
       - run: gh release download buecher --repo "$GITHUB_REPOSITORY" --pattern '*.pdf' --pattern '*.epub' --dir dist/buecher
       # Fußzeile, Installation als App und Betrieb ohne Netz

@@ -1,6 +1,6 @@
 import { BREITEN, groesste, srcset, type Bild, type Bildbestand, type Szenenbild } from "./bilder/modell";
 import { KONTO } from "./konto";
-import type { Buch, GrossesProjekt, Handlung, Sammlung } from "./projekte/modell";
+import type { Buch, GrossesProjekt, Handlung, Ladekennungen, Sammlung } from "./projekte/modell";
 import { projektpfad } from "./sprache/adressen";
 import type { Sprache } from "./sprache/sprachen";
 import type { Symbolname } from "./symbole";
@@ -48,11 +48,14 @@ export interface Kleinkarte {
   readonly icon: string;
 }
 
+/** Liegt entweder bei der Seite oder wird über eine Kennung geladen. */
+export type Datei = { readonly ziel: string } | { readonly kennung: string };
+
 /** Die Dateien einer Ausgabe zum Lesen und Herunterladen. */
 export interface Ausgabe {
   readonly seiten: number;
-  readonly pdf: string;
-  readonly epub?: string;
+  readonly pdf: Datei;
+  readonly epub?: Datei;
 }
 
 export interface Teilkarte extends Ausgabe {
@@ -66,6 +69,8 @@ export interface Buchkarte {
   readonly satz: string;
   /** Fehlt bei einem Buch in Arbeit */
   readonly ausgabe?: Ausgabe & { readonly auflage?: number };
+  /** Leseprobe zum ganzen Buch */
+  readonly probe?: Datei;
   /** Bände und Leseprobe, die es einzeln gibt */
   readonly teile?: readonly Teilkarte[];
   readonly begleitmaterial?: string;
@@ -82,17 +87,21 @@ export interface Vorratsbild {
 export const iconpfad = (datei: string): string => `/icons/${datei}`;
 export const buchpfad = (kennung: string, art: "pdf" | "epub"): string => `/buecher/${kennung}.${art}`;
 
-const ausgabe = (kennung: string, seiten: number, epub = false): Ausgabe => ({ seiten, pdf: buchpfad(kennung, "pdf"), ...(epub ? { epub: buchpfad(kennung, "epub") } : {}) });
+const ausgabe = (kennung: string, seiten: number, epub = false, laden: Ladekennungen = {}): Ausgabe => {
+  const datei = (art: "pdf" | "epub"): Datei => (laden[art] ? { kennung: laden[art] } : { ziel: buchpfad(kennung, art) });
+  return { seiten, pdf: datei("pdf"), ...(epub ? { epub: datei("epub") } : {}) };
+};
 
 export function ansichten({ gruppen, grosse, kleine, buecher }: Sammlung, bestand: Bildbestand, sprache: Sprache) {
   const gruppe = (kennung: string): Gruppentitel => ({ kennung, titel: gruppen.find((g) => g.kennung === kennung)?.titel[sprache] ?? "" });
 
-  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial, teile }: Buch): Buchkarte => ({
+  const buchkarte = ({ kennung, titel, satz, seiten: anzahl, auflage, epub, begleitmaterial, teile, laden }: Buch): Buchkarte => ({
     kennung,
     titel,
     satz: satz[sprache],
-    ...(anzahl ? { ausgabe: { ...ausgabe(kennung, anzahl, epub), ...(auflage ? { auflage } : {}) } } : {}),
-    ...(teile ? { teile: teile.map((teil) => ({ kennung: teil.kennung, titel: teil.titel[sprache], ...ausgabe(teil.kennung, teil.seiten, epub) })) } : {}),
+    ...(anzahl ? { ausgabe: { ...ausgabe(kennung, anzahl, epub, laden), ...(auflage ? { auflage } : {}) } } : {}),
+    ...(teile ? { teile: teile.map((teil) => ({ kennung: teil.kennung, titel: teil.titel[sprache], ...ausgabe(teil.kennung, teil.seiten, epub, teil.laden) })) } : {}),
+    ...(laden?.probe ? { probe: { kennung: laden.probe } } : {}),
     ...(begleitmaterial ? { begleitmaterial } : {}),
     bild: finden(bestand.buecher, kennung),
   });

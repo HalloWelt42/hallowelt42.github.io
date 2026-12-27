@@ -106,3 +106,12 @@ test("ein Buch bringt seine einzelnen Teile mit, jede Kennung nur einmal", () =>
 test("ein unbekanntes Symbol fällt auf", () => {
   expect(befunde('symbol = "bilder"', 'symbol = "einhorn"').join()).toContain('Symbol "einhorn" gibt es nicht');
 });
+
+test("Ladekennungen gehören zu vorhandenen Formaten und haben 22 Zeichen", () => {
+  const kennung = "A".repeat(22);
+  const mit = (laden: string, rest = "") => `seiten = 120\nladen = { ${laden} }${rest}`;
+  const [buch] = sammlungLesen(DATEN.replace("seiten = 120", mit(`pdf = "${kennung}", probe = "${kennung}"`))).buecher;
+  expect(buch?.laden).toEqual({ pdf: kennung, probe: kennung });
+  expect(befunde("seiten = 120", mit('pdf = "kurz"')).join()).toContain("keine Ladekennung");
+  expect(befunde("seiten = 120", mit(`epub = "${kennung}"`)).join()).toContain("kein epub = true");
+});

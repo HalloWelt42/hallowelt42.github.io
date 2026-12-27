@@ -57,11 +57,18 @@ export interface KleinesProjekt extends Grundlage {
 
 export type Projekt = GrossesProjekt | KleinesProjekt;
 
+/** Kennungen von Dateien, die nicht bei der Seite liegen. Was hier fehlt, liegt bei der Seite. */
+export interface Ladekennungen {
+  readonly pdf?: string;
+  readonly epub?: string;
+}
+
 /** Ein einzeln erhältlicher Teil eines Buchs, etwa ein Band oder die Leseprobe, in denselben Formaten wie das Buch. */
 export interface Buchteil {
   readonly kennung: string;
   readonly titel: Zweisprachig;
   readonly seiten: number;
+  readonly laden?: Ladekennungen;
 }
 
 /** Ein Buch aus dem Regal. Die Bücher sind auf Deutsch geschrieben, deshalb gibt es Titel und Untertitel nur einmal. */
@@ -79,6 +86,7 @@ export interface Buch {
   /** Adresse des Repos mit Quelltexten zum Buch */
   readonly begleitmaterial?: string;
   readonly teile?: readonly Buchteil[];
+  readonly laden?: Ladekennungen & { readonly probe?: string };
   /** Kennung des großen Projekts, zu dem das Buch gehört: Dessen Seite zeigt es auch */
   readonly projekt?: string;
 }

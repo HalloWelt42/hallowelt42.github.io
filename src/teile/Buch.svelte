@@ -1,9 +1,11 @@
 <script lang="ts">
   import type { Buchkarte } from "../lib/ansichten";
+  import { meldung } from "../lib/laden/ablauf.svelte";
   import type { Texte } from "../lib/sprache/texte";
   import Buchteile from "./Buchteile.svelte";
   import Einband from "./Einband.svelte";
   import Glas from "./Glas.svelte";
+  import Ladetaste from "./Ladetaste.svelte";
   import Taste from "./Taste.svelte";
 
   /** Ein Buch im Regal mit Titelbild, Lesen und Herunterladen. Gibt es auch ein EPUB, lädt je eine Taste das Format. Ein Buch in Arbeit hat noch keine Tasten. */
@@ -14,6 +16,8 @@
     breit?: boolean;
   }
   let { buch, t, breit = false }: Props = $props();
+  const kennungen = $derived([buch.probe, buch.ausgabe?.pdf, buch.ausgabe?.epub].flatMap((d) => (d && "kennung" in d ? d.kennung : [])));
+  const ladestand = $derived(meldung(kennungen, t));
 </script>
 
 <Glas als="article" class={["buch", { breit }]}>
@@ -22,14 +26,17 @@
     <h2 lang="de">{buch.titel}</h2>
     <p class="satz">{buch.satz}</p>
     {#if buch.ausgabe}
-      <p class="seiten">{buch.ausgabe.auflage ? `${t.auflage(buch.ausgabe.auflage)}, ` : ""}<span class="zahl">{buch.ausgabe.seiten}</span> {t.seiten}</p>
-      <div class={["tasten", { drei: buch.begleitmaterial || buch.teile, formate: buch.ausgabe.epub }]}>
+      <p class="seiten" role={kennungen.length ? "status" : undefined}>{#if ladestand}<span class="stand">{ladestand}</span>{:else}{buch.ausgabe.auflage ? `${t.auflage(buch.ausgabe.auflage)}, ` : ""}<span class="zahl">{buch.ausgabe.seiten}</span> {t.seiten}{/if}</p>
+      {#if buch.probe}<div class="probe"><Ladetaste datei={buch.probe} dateiname="{buch.kennung}-leseprobe.pdf" symbol="lesen" text={t.leseprobe} {t} /></div>{/if}
+      <div class={["tasten", { drei: buch.begleitmaterial || buch.teile, formate: buch.ausgabe.epub, darunter: buch.probe }]}>
         {#if buch.ausgabe.epub}
-          <Taste symbol="laden" text="PDF" ziel={buch.ausgabe.pdf} datei />
-          <Taste symbol="laden" text="EPUB" ziel={buch.ausgabe.epub} datei />
+          <Ladetaste text="PDF" datei={buch.ausgabe.pdf} dateiname="{buch.kennung}.pdf" {t} />
+          <Ladetaste text="EPUB" datei={buch.ausgabe.epub} dateiname="{buch.kennung}.epub" {t} />
+        {:else if "ziel" in buch.ausgabe.pdf}
+          <Taste symbol="lesen" text={t.lesen} ziel={buch.ausgabe.pdf.ziel} />
+          <Taste nurSymbol symbol="laden" text={t.laden} ziel={buch.ausgabe.pdf.ziel} datei />
         {:else}
-          <Taste symbol="lesen" text={t.lesen} ziel={buch.ausgabe.pdf} />
-          <Taste nurSymbol symbol="laden" text={t.laden} ziel={buch.ausgabe.pdf} datei />
+          <Ladetaste text="PDF" datei={buch.ausgabe.pdf} dateiname="{buch.kennung}.pdf" {t} />
         {/if}
         {#if buch.begleitmaterial}<Taste nurSymbol symbol="ordner" text={t.begleitmaterial} ziel={buch.begleitmaterial} />{/if}
         {#if buch.teile}<Buchteile titel={buch.titel} teile={buch.teile} {t} />{/if}
@@ -48,6 +55,9 @@
   .zahl { font-family: var(--schrift-zahl); font-size: 0.9em; }
   .tasten { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 0.9rem; }
   .tasten > :global(:first-child) { flex: 1; min-width: 0; max-width: 14rem; }
+  .stand { font-variant-numeric: tabular-nums; }
+  .probe { display: grid; margin-top: auto; padding-top: 0.9rem; max-width: 18.6rem; }
+  .darunter { margin-top: 0; padding-top: 0.6rem; }
 
   /* Zwei Formate: beide Tasten gleich breit. In schmalen Karten ohne Symbol, in sehr schmalen rückt der Ordner darunter */
   .formate > :global(:nth-child(-n + 2)) { flex: 1 1 3.4rem; min-width: 0; max-width: 9rem; padding-inline: 0.5rem; }

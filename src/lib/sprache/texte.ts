@@ -31,6 +31,17 @@ export interface Texte {
   readonly videoHinweis: string;
   readonly lesen: string;
   readonly laden: string;
+  readonly leseprobe: string;
+  /** Schreibweise der Zahlen */
+  readonly gebiet: string;
+  readonly beginnt: string;
+  readonly geladenVon: (da: string, ganz: string) => string;
+  readonly wartet: string;
+  readonly unterbrochen: string;
+  readonly fertig: (ganz: string) => string;
+  readonly nichtDa: string;
+  readonly ladefehler: string;
+  readonly abbrechen: string;
   readonly begleitmaterial: string;
   readonly teile: string;
   readonly seiten: string;
@@ -79,6 +90,16 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     videoHinweis: "Beim Abspielen lädt das Video von einer fremden Plattform.",
     lesen: "Lesen",
     laden: "Herunterladen",
+    leseprobe: "Leseprobe",
+    gebiet: "de-DE",
+    beginnt: "Beginnt ...",
+    geladenVon: (da, ganz) => `${da} von ${ganz} MB`,
+    wartet: "Wartet auf freien Platz",
+    unterbrochen: "Unterbrochen, geht weiter",
+    fertig: (ganz) => `Geladen, ${ganz} MB`,
+    nichtDa: "Gerade nicht verfügbar",
+    ladefehler: "Bitte noch einmal versuchen",
+    abbrechen: "Abbrechen",
     begleitmaterial: "Begleitmaterial",
     teile: "Einzelne Teile",
     seiten: "Seiten",
@@ -123,6 +144,16 @@ export const TEXTE: Readonly<Record<Sprache, Texte>> = {
     videoHinweis: "Playing the video loads it from an external platform.",
     lesen: "Read",
     laden: "Download",
+    leseprobe: "Sample",
+    gebiet: "en-GB",
+    beginnt: "Starting ...",
+    geladenVon: (da, ganz) => `${da} of ${ganz} MB`,
+    wartet: "Waiting for a free slot",
+    unterbrochen: "Interrupted, resuming",
+    fertig: (ganz) => `Downloaded, ${ganz} MB`,
+    nichtDa: "Not available right now",
+    ladefehler: "Please try again",
+    abbrechen: "Cancel",
     begleitmaterial: "Companion files",
     teile: "Single parts",
     seiten: "pages",

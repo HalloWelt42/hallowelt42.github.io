@@ -30,12 +30,15 @@ const seite = z.discriminatedUnion("art", [
   z.strictObject({ art: z.literal("klein"), ...grundfelder }),
 ]);
 
-const buchteil = z.strictObject({ kennung, titel: zweisprachig, seiten: z.int().positive() });
+const ladekennung = z.string().regex(/^[\w-]{22}$/, "keine Ladekennung").optional();
+const buchteil = z.strictObject({ kennung, titel: zweisprachig, seiten: z.int().positive(), laden: z.strictObject({ pdf: ladekennung, epub: ladekennung }).optional() });
 const buch = z
-  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional(), teile: z.array(buchteil).min(1).optional(), projekt: kennung.optional() })
+  .strictObject({ kennung, titel: wort, untertitel: wort, seiten: z.int().positive().optional(), in_arbeit: z.literal(true).optional(), auflage: z.int().min(2).optional(), epub: z.literal(true).optional(), satz: zweisprachig, begleitmaterial: wort.optional(), teile: z.array(buchteil).min(1).optional(), projekt: kennung.optional(), laden: z.strictObject({ pdf: ladekennung, epub: ladekennung, probe: ladekennung }).optional() })
   .refine((b) => (b.seiten === undefined) === (b.in_arbeit === true), "braucht entweder seiten oder in_arbeit = true")
   .refine((b) => !(b.in_arbeit && b.epub), "ein Buch in Arbeit hat noch kein EPUB")
-  .refine((b) => !(b.in_arbeit && b.teile), "ein Buch in Arbeit hat noch keine Teile");
+  .refine((b) => !(b.in_arbeit && b.teile), "ein Buch in Arbeit hat noch keine Teile")
+  .refine((b) => !(b.in_arbeit && b.laden), "ein Buch in Arbeit lässt sich noch nicht laden")
+  .refine((b) => b.epub || ![b, ...(b.teile ?? [])].some((x) => x.laden?.epub), "hat eine Ladekennung für das EPUB, aber kein epub = true");
 
 // Die Datei gehört dem Profil: Felder, die nur dort gelten, werden überlesen
 const projekt = z.object({ name: wort, icon: wort, repo: wort, link: z.url().optional(), seite: seite.optional() });
@@ -81,7 +84,7 @@ const gross = (e: Eintrag): GrossesProjekt | undefined =>
 const klein = (e: Eintrag): KleinesProjekt | undefined =>
   e.seite?.art === "klein" ? { ...grundlage(e), ...e.seite } : undefined;
 
-const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial, teile, projekt }: z.infer<typeof buch>): Buch => ({
+const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begleitmaterial, teile, projekt, laden }: z.infer<typeof buch>): Buch => ({
   kennung,
   titel,
   untertitel,
@@ -92,6 +95,7 @@ const alsBuch = ({ kennung, titel, untertitel, seiten, auflage, epub, satz, begl
   ...(begleitmaterial ? { begleitmaterial: `${KONTO}/${begleitmaterial}` } : {}),
   ...(teile ? { teile } : {}),
   ...(projekt ? { projekt } : {}),
+  ...(laden ? { laden } : {}),
 });
 
 /** Prüfungen, die mehrere Einträge betreffen. */
