@@ -1379,13 +1379,13 @@
         "datei": "buecher/grundstein-240.webp",
         "breite": 240,
         "hoehe": 339,
-        "sha256": "03b8ec1dd1f829e91eb64b763fef6ba2fab3e89d0bbd4309dd60a133db83b014"
+        "sha256": "27da5d64e7ff75f77cf922026ba5887541950c15a6c5db98dc702ce455928235"
       },
       {
         "datei": "buecher/grundstein-640.webp",
         "breite": 640,
         "hoehe": 905,
-        "sha256": "c0ee225286d10d72da53c83e391ccd59fe2c3960bc55bcd0199a9aabd97922dd"
+        "sha256": "da267a4088852868907940fac829f88c8f1cc98b41f224dba05292d13f783d07"
       }
     ],
     "hexagonal": [
